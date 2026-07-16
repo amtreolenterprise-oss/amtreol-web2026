@@ -1,0 +1,74 @@
+"use client";
+
+import { motion } from "framer-motion";
+import type { ReactNode } from "react";
+
+/* once: false → animations replay in reverse when scrolling back up,
+   so the whole site feels rhythmic in both directions. */
+
+export function Reveal({
+  children,
+  delay = 0,
+  y = 40
+}: {
+  children: ReactNode;
+  delay?: number;
+  y?: number;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: false, margin: "-60px", amount: 0.15 }}
+      transition={{ duration: 0.85, delay, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function StaggerGrid({
+  children,
+  className,
+  style
+}: {
+  children: ReactNode[];
+  className?: string;
+  style?: React.CSSProperties;
+}) {
+  return (
+    <motion.div
+      className={className}
+      style={style}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: false, margin: "-40px", amount: 0.1 }}
+      variants={{
+        hidden: { transition: { staggerChildren: 0.05, staggerDirection: -1 } },
+        show: { transition: { staggerChildren: 0.09 } }
+      }}
+    >
+      {children.map((child, i) => (
+        <motion.div
+          key={i}
+          variants={{
+            hidden: {
+              opacity: 0,
+              y: 34,
+              scale: 0.97,
+              transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] }
+            },
+            show: {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] }
+            }
+          }}
+        >
+          {child}
+        </motion.div>
+      ))}
+    </motion.div>
+  );
+}

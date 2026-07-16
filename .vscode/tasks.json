@@ -1,0 +1,36 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Amtreol: Auto Start (install + dev server)",
+      "type": "shell",
+      "command": "npm install --no-audit --no-fund && npm run dev",
+      "runOptions": { "runOn": "folderOpen" },
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "reveal": "always" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Amtreol: Dev Server",
+      "type": "npm",
+      "script": "dev",
+      "isBackground": true,
+      "presentation": { "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Amtreol: Production Build",
+      "type": "npm",
+      "script": "build",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "Amtreol: Open in Browser",
+      "type": "shell",
+      "command": "start http://localhost:3000",
+      "windows": { "command": "start http://localhost:3000" },
+      "problemMatcher": []
+    }
+  ]
+}
