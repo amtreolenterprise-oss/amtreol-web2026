@@ -1,0 +1,17 @@
+# Vercel ignore file
+# Ignore development files
+.next/
+node_modules/
+*.env*
+*.local
+.DS_Store
+
+# Allow necessary files
+!public/
+!app/
+!components/
+!lib/
+!package.json
+!package-lock.json
+!next.config.ts
+!tsconfig.json
