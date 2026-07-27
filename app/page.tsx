@@ -19,37 +19,33 @@ export default function Home() {
         <Hero3D />
         <div className="hero-content">
           <Reveal>
-            <div className="eyebrow">INDUSTRIAL PACKAGING SOLUTIONS</div>
+            <div className="eyebrow">INDUSTRIAL PROTECTION SYSTEMS</div>
             <h1>
-              Beyond Bags.
+              Engineered Protection
               <br />
-              <span className="gradient-text">Engineered Industrial Protection.</span>
+              <span className="gradient-text">For Critical Materials</span>
             </h1>
             <p className="lead">
-              Application-based packaging solutions — custom liner bags, films, and tubes
-              built around your specific requirements for size, micron, and protection.
+              Premium industrial packaging solutions designed for your specific material requirements — custom sizes, micron precision, and application-specific protection for sensitive, hazardous, and high-value products.
             </p>
             <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 34 }}>
-              <Link className="button primary" href="/products">Explore Products</Link>
-              <Link className="button" href="/about-contact#quote">Tell Us Your Material</Link>
-            </div>
-            <div className="micro-trust">
-              Custom size • Custom micron • Color options • 50 kg minimum
+              <Link className="button primary" href="/products">Explore Solutions</Link>
+              <Link className="button" href="/about-contact#quote">Get Custom Packaging</Link>
             </div>
           </Reveal>
         </div>
         <div className="scroll-hint">
-          <span>Scroll</span>
+          <span>Explore</span>
           <div className="line" />
         </div>
       </section>
 
-      {/* 2 — WHAT WE MANUFACTURE */}
+      {/* 2 — INTERACTIVE PRODUCT STAGE */}
       <section className="section">
         <SectionHeader
-          eyebrow="What We Manufacture"
-          title="Six engineered product lines."
-          lead="Select any product to see its 3D application — each designed for specific protection needs."
+          eyebrow="Our Product Systems"
+          title="Engineered for Your Application"
+          lead="Select any product to explore its 3D application — each system is designed for specific protection requirements and material compatibility."
         />
         <Reveal delay={0.1}>
           <ProductSelector />

@@ -5,7 +5,7 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { Text } from "@react-three/drei";
 
-/** Premium floating animation with controlled motion */
+/** Premium floating animation with controlled, elegant motion */
 export function Floaty({
   children,
   position = [0, 0, 0],
@@ -23,15 +23,15 @@ export function Floaty({
 
   useFrame(({ clock }) => {
     if (ref.current && enabled) {
-      // Subtle, controlled floating motion
+      // Premium, controlled floating motion with industrial precision
       const t = clock.getElapsedTime() * speed;
-      ref.current.position.y = position[1] + Math.sin(t) * amp * 0.8;
-      ref.current.position.x = position[0] + Math.sin(t * 0.7) * amp * 0.3;
-      ref.current.position.z = position[2] + Math.cos(t * 0.5) * amp * 0.2;
+      ref.current.position.y = position[1] + Math.sin(t) * amp * 0.6;
+      ref.current.position.x = position[0] + Math.sin(t * 0.6) * amp * 0.2;
+      ref.current.position.z = position[2] + Math.cos(t * 0.4) * amp * 0.15;
 
-      // Very subtle rotation
-      ref.current.rotation.y += 0.002;
-      ref.current.rotation.x += 0.001;
+      // Very subtle, elegant rotation
+      ref.current.rotation.y = Math.sin(t * 0.3) * 0.01;
+      ref.current.rotation.x = Math.cos(t * 0.2) * 0.005;
     }
   });
 
