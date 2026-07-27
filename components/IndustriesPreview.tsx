@@ -28,13 +28,15 @@ export function IndustriesPreview() {
 
       <div className="industries-grid">
         {featuredIndustries.map((industry, i) => (
-          <Reveal key={industry.name} delay={i * 0.05}>
-            <div className="industry-card">
-              <div className="industry-icon">{getIndustryIcon(industry.name)}</div>
-              <h3>{industry.name}</h3>
-              <p>{industry.tagline}</p>
-            </div>
-          </Reveal>
+          industry && (
+            <Reveal key={industry.name} delay={i * 0.05}>
+              <div className="industry-card">
+                <div className="industry-icon">{getIndustryIcon(industry.name)}</div>
+                <h3>{industry.name}</h3>
+                <p>{industry.tagline}</p>
+              </div>
+            </Reveal>
+          )
         ))}
       </div>
 
