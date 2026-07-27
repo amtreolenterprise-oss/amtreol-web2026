@@ -192,6 +192,7 @@ export function Granules({ count = 200, spread = 8 }: { count?: number; spread?:
           array={particles.colors}
           count={count}
           itemSize={3}
+          args={[particles.colors, 3]}
         />
       </bufferGeometry>
       <pointsMaterial
