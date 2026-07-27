@@ -178,12 +178,14 @@ export function Granules({ count = 200, spread = 8 }: { count?: number; spread?:
           array={particles.positions}
           count={count}
           itemSize={3}
+          args={[particles.positions, 3]}
         />
         <bufferAttribute
           attach="attributes-size"
           array={particles.sizes}
           count={count}
           itemSize={1}
+          args={[particles.sizes, 1]}
         />
         <bufferAttribute
           attach="attributes-color"
