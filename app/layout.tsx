@@ -4,6 +4,8 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Loader } from "@/components/Loader";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { TechnicalJourneyNavigator } from "@/components/TechnicalJourneyNavigator";
+import { PremiumStickyCTA } from "@/components/PremiumStickyCTA";
 
 export const metadata: Metadata = {
   title: "Amtreol Enterprise | Beyond Bags. Engineered Industrial Protection.",
@@ -27,10 +29,12 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <SmoothScroll />
+        <TechnicalJourneyNavigator />
         <Loader />
         <Nav />
         {children}
         <Footer />
+        <PremiumStickyCTA />
       </body>
     </html>
   );

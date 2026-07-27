@@ -1,144 +1,231 @@
 "use client";
 
 import { useRef, useMemo } from "react";
-import { useFrame, type ThreeElements } from "@react-three/fiber";
+import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { Text } from "@react-three/drei";
 
-/** Industrial film roll: outer film wrap + inner core tube. */
+/** Premium floating animation with controlled motion */
+export function Floaty({
+  children,
+  position = [0, 0, 0],
+  amp = 0.15,
+  speed = 0.5,
+  enabled = true
+}: {
+  children: React.ReactNode;
+  position?: [number, number, number];
+  amp?: number;
+  speed?: number;
+  enabled?: boolean;
+}) {
+  const ref = useRef<THREE.Group>(null);
+
+  useFrame(({ clock }) => {
+    if (ref.current && enabled) {
+      // Subtle, controlled floating motion
+      const t = clock.getElapsedTime() * speed;
+      ref.current.position.y = position[1] + Math.sin(t) * amp * 0.8;
+      ref.current.position.x = position[0] + Math.sin(t * 0.7) * amp * 0.3;
+      ref.current.position.z = position[2] + Math.cos(t * 0.5) * amp * 0.2;
+
+      // Very subtle rotation
+      ref.current.rotation.y += 0.002;
+      ref.current.rotation.x += 0.001;
+    }
+  });
+
+  return (
+    <group ref={ref} position={position}>
+      {children}
+    </group>
+  );
+}
+
+/** Liner bag form — clean and technical */
+export function LinerBag({ w = 1, h = 1.8, d = 0.4 }: { w?: number; h?: number; d?: number }) {
+  return (
+    <group>
+      {/* Main bag body */}
+      <mesh castShadow>
+        <boxGeometry args={[w, h, d]} />
+        <meshStandardMaterial
+          color="#f0f4f7"
+          metalness={0.1}
+          roughness={0.3}
+          side={THREE.DoubleSide}
+        />
+      </mesh>
+
+      {/* Top seal */}
+      <mesh position={[0, h / 2 - 0.05, 0]}>
+        <boxGeometry args={[w * 1.05, 0.1, d * 1.1]} />
+        <meshStandardMaterial color="#d7e2e8" metalness={0.2} roughness={0.2} />
+      </mesh>
+
+      {/* Side folds */}
+      <mesh position={[w / 2 + 0.02, 0, 0]}>
+        <boxGeometry args={[0.04, h * 0.9, d * 0.9]} />
+        <meshStandardMaterial color="#e7ecef" metalness={0.1} roughness={0.4} />
+      </mesh>
+      <mesh position={[-w / 2 - 0.02, 0, 0]}>
+        <boxGeometry args={[0.04, h * 0.9, d * 0.9]} />
+        <meshStandardMaterial color="#e7ecef" metalness={0.1} roughness={0.4} />
+      </mesh>
+    </group>
+  );
+}
+
+/** Film roll — clean and technical */
 export function FilmRoll({
-  color = "#9fd8e8",
-  length = 2.2,
-  radius = 0.55,
-  ...props
+  color = "#8fd4ec",
+  length = 1.5,
+  radius = 0.4,
+  rotation = [0, 0, 0]
 }: {
   color?: string;
   length?: number;
   radius?: number;
-} & ThreeElements["group"]) {
+  rotation?: [number, number, number];
+}) {
   return (
-    <group {...props}>
-      <mesh rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[radius, radius, length, 48]} />
-        <meshPhysicalMaterial
-          color={color}
-          roughness={0.25}
-          metalness={0.1}
-          clearcoat={0.8}
-          clearcoatRoughness={0.2}
-        />
+    <group rotation={rotation}>
+      {/* Core */}
+      <mesh position={[0, 0, 0]}>
+        <cylinderGeometry args={[radius * 0.3, radius * 0.3, length * 1.1, 16]} />
+        <meshStandardMaterial color="#d7e2e8" metalness={0.3} roughness={0.2} />
       </mesh>
-      <mesh rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[radius * 0.32, radius * 0.32, length + 0.3, 32]} />
-        <meshStandardMaterial color="#3b2f23" roughness={0.9} />
-      </mesh>
-    </group>
-  );
-}
 
-/** Soft plastic liner bag built from a rounded box with film-like material. */
-export function LinerBag({
-  color = "#bfeaf5",
-  w = 1.3,
-  h = 1.9,
-  d = 0.5,
-  ...props
-}: {
-  color?: string;
-  w?: number;
-  h?: number;
-  d?: number;
-} & ThreeElements["group"]) {
-  return (
-    <group {...props}>
-      <mesh>
-        <boxGeometry args={[w, h, d, 6, 8, 3]} />
-        <meshPhysicalMaterial
+      {/* Film layers */}
+      <mesh position={[0, 0, 0]}>
+        <cylinderGeometry args={[radius, radius, length, 32, 1, true]} />
+        <meshStandardMaterial
           color={color}
-          roughness={0.15}
-          transmission={0.55}
-          thickness={0.4}
           transparent
-          opacity={0.92}
-          clearcoat={1}
+          opacity={0.85}
+          metalness={0.2}
+          roughness={0.1}
           side={THREE.DoubleSide}
         />
       </mesh>
-      {/* top seal fold */}
-      <mesh position={[0, h / 2 + 0.06, 0]}>
-        <boxGeometry args={[w * 1.02, 0.12, d * 0.5]} />
-        <meshPhysicalMaterial color={color} roughness={0.3} transparent opacity={0.85} />
+
+      {/* Film edges */}
+      <mesh position={[0, 0, length / 2]}>
+        <cylinderGeometry args={[radius, radius, 0.02, 32]} />
+        <meshStandardMaterial color={color} metalness={0.1} roughness={0.3} />
+      </mesh>
+      <mesh position={[0, 0, -length / 2]}>
+        <cylinderGeometry args={[radius, radius, 0.02, 32]} />
+        <meshStandardMaterial color={color} metalness={0.1} roughness={0.3} />
       </mesh>
     </group>
   );
 }
 
-/** Floating polymer granules particle field. */
-export function Granules({ count = 220, spread = 9 }: { count?: number; spread?: number }) {
-  const ref = useRef<THREE.InstancedMesh>(null);
-  const seeds = useMemo(
-    () =>
-      Array.from({ length: count }, () => ({
-        pos: new THREE.Vector3(
-          (Math.random() - 0.5) * spread,
-          (Math.random() - 0.5) * spread * 0.7,
-          (Math.random() - 0.5) * spread * 0.6 - 1
-        ),
-        speed: 0.15 + Math.random() * 0.35,
-        phase: Math.random() * Math.PI * 2,
-        scale: 0.02 + Math.random() * 0.05
-      })),
-    [count, spread]
-  );
-  const dummy = useMemo(() => new THREE.Object3D(), []);
+/** Granules — subtle particle system */
+export function Granules({ count = 200, spread = 8 }: { count?: number; spread?: number }) {
+  const particles = useMemo(() => {
+    const positions = new Float32Array(count * 3);
+    const sizes = new Float32Array(count);
+    const colors = new Float32Array(count * 3);
+
+    for (let i = 0; i < count; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * spread;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * spread * 0.6;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * spread * 0.8;
+
+      sizes[i] = 0.04 + Math.random() * 0.04;
+
+      const color = new THREE.Color(
+        new THREE.Color("#f0f4f7").lerp(new THREE.Color("#d7e2e8"), Math.random() * 0.5)
+      );
+      colors[i * 3] = color.r;
+      colors[i * 3 + 1] = color.g;
+      colors[i * 3 + 2] = color.b;
+    }
+
+    return { positions, sizes, colors };
+  }, [count, spread]);
+
+  const ref = useRef<THREE.Points>(null);
 
   useFrame(({ clock }) => {
-    const t = clock.elapsedTime;
-    if (!ref.current) return;
-    seeds.forEach((s, i) => {
-      dummy.position.set(
-        s.pos.x + Math.sin(t * s.speed + s.phase) * 0.35,
-        s.pos.y + Math.sin(t * s.speed * 1.3 + s.phase) * 0.5,
-        s.pos.z + Math.cos(t * s.speed + s.phase) * 0.25
-      );
-      dummy.scale.setScalar(s.scale);
-      dummy.updateMatrix();
-      ref.current!.setMatrixAt(i, dummy.matrix);
-    });
-    ref.current.instanceMatrix.needsUpdate = true;
+    if (ref.current) {
+      const positions = ref.current.geometry.attributes.position.array;
+      const time = clock.getElapsedTime();
+
+      for (let i = 0; i < count; i++) {
+        // Very subtle, slow movement
+        positions[i * 3 + 1] += Math.sin(time * 0.3 + i) * 0.0005;
+        positions[i * 3] += Math.cos(time * 0.2 + i) * 0.0003;
+        positions[i * 3 + 2] += Math.sin(time * 0.4 + i) * 0.0002;
+
+        // Reset if particles drift too far
+        if (positions[i * 3 + 1] < -spread * 0.4) {
+          positions[i * 3 + 1] = spread * 0.3;
+        }
+      }
+
+      ref.current.geometry.attributes.position.needsUpdate = true;
+    }
   });
 
   return (
-    <instancedMesh ref={ref} args={[undefined, undefined, count]}>
-      <sphereGeometry args={[1, 8, 8]} />
-      <meshStandardMaterial color="#7fe7da" emissive="#2dd4bf" emissiveIntensity={0.55} roughness={0.4} />
-    </instancedMesh>
+    <points ref={ref}>
+      <bufferGeometry>
+        <bufferAttribute
+          attach="attributes-position"
+          array={particles.positions}
+          count={count}
+          itemSize={3}
+        />
+        <bufferAttribute
+          attach="attributes-size"
+          array={particles.sizes}
+          count={count}
+          itemSize={1}
+        />
+        <bufferAttribute
+          attach="attributes-color"
+          array={particles.colors}
+          count={count}
+          itemSize={3}
+        />
+      </bufferGeometry>
+      <pointsMaterial
+        size={0.05}
+        vertexColors
+        transparent
+        opacity={0.8}
+        sizeAttenuation
+        depthWrite={false}
+      />
+    </points>
   );
 }
 
-/** Slow group rotation + gentle float, used to give scenes life. */
-export function Floaty({
-  children,
-  amp = 0.18,
-  speed = 0.6,
-  rot = 0.12,
-  ...props
+/** Technical text label */
+export function TechLabel({
+  text,
+  position = [0, 0, 0],
+  size = 0.2,
+  color = "#4a5568"
 }: {
-  children: React.ReactNode;
-  amp?: number;
-  speed?: number;
-  rot?: number;
-} & ThreeElements["group"]) {
-  const ref = useRef<THREE.Group>(null);
-  const base = useRef<number>(Math.random() * Math.PI * 2);
-  useFrame(({ clock }) => {
-    const t = clock.elapsedTime;
-    if (!ref.current) return;
-    ref.current.position.y = Math.sin(t * speed + base.current) * amp;
-    ref.current.rotation.y = Math.sin(t * rot + base.current) * 0.4;
-  });
+  text: string;
+  position?: [number, number, number];
+  size?: number;
+  color?: string;
+}) {
   return (
-    <group {...props}>
-      <group ref={ref}>{children}</group>
-    </group>
+    <Text
+      position={position}
+      fontSize={size}
+      color={color}
+      anchorX="center"
+      anchorY="middle"
+      font="/fonts/Inter-Regular.woff"
+    >
+      {text}
+    </Text>
   );
 }

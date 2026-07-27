@@ -304,7 +304,7 @@ function CustomFilmsAnim() {
   const orbit = useRef<THREE.Group>(null);
   const roll = useRef<THREE.Group>(null);
   const options = useMemo(
-    () => ["#2dd4bf", "#38bdf8", "#d9b26a", "#f472b6", "#a3e635"],
+    () => ["#5a3d8e", "#90afc3", "#7253a8", "#6f8597", "#bec7ce"],
     []
   );
 
@@ -350,7 +350,7 @@ function CustomFilmsAnim() {
 
 /* ------------------------------------------------------------------ */
 
-const scenes = {
+export const PRODUCT_ANIMS = {
   "liner-bags": LinerBagsAnim,
   "gusset-liner-bags": GussetAnim,
   "stretch-film": StretchAnim,
@@ -358,6 +358,8 @@ const scenes = {
   "liner-tube": LinerTubeAnim,
   "custom-industrial-films": CustomFilmsAnim
 } as const;
+
+const scenes = PRODUCT_ANIMS;
 
 export type ProductSceneKey = keyof typeof scenes;
 
@@ -369,7 +371,7 @@ export function ProductScene({ id }: { id: ProductSceneKey }) {
         <Anim />
       </Float>
       <Environment preset="city" />
-      <fog attach="fog" args={["#081019", 8, 16]} />
+      <fog attach="fog" args={["#e9eef1", 8, 17]} />
     </SceneCanvas>
   );
 }

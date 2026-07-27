@@ -153,22 +153,22 @@ function IndustryUniverse() {
         <mesh>
           <icosahedronGeometry args={[0.55, 1]} />
           <meshStandardMaterial
-            color="#2dd4bf"
-            emissive="#2dd4bf"
-            emissiveIntensity={0.9}
+            color="#5a3d8e"
+            emissive="#7253a8"
+            emissiveIntensity={0.7}
             wireframe
           />
         </mesh>
         <mesh>
           <icosahedronGeometry args={[0.38, 2]} />
-          <meshStandardMaterial color="#0d2130" emissive="#38bdf8" emissiveIntensity={0.35} roughness={0.2} />
+          <meshStandardMaterial color="#e7ecef" emissive="#90afc3" emissiveIntensity={0.3} roughness={0.2} metalness={0.4} />
         </mesh>
       </Float>
 
       {/* orbit ring guide */}
       <mesh rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[R, 0.008, 8, 90]} />
-        <meshBasicMaterial color="#2dd4bf" transparent opacity={0.25} />
+        <meshBasicMaterial color="#5a3d8e" transparent opacity={0.3} />
       </mesh>
 
       {/* the six industry objects on the ring */}
@@ -194,7 +194,7 @@ export function IndustriesScene() {
     <SceneCanvas camera={[0, 1.4, 7.8]} fov={46}>
       <IndustryUniverse />
       <Environment preset="city" />
-      <fog attach="fog" args={["#060d14", 9, 18]} />
+      <fog attach="fog" args={["#f5f7f8", 10, 20]} />
     </SceneCanvas>
   );
 }
