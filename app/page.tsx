@@ -1,5 +1,5 @@
-import PremiumWebsite from "./website-controller";
+import WebsiteEditor from "./website-editor";
 
 export default function Home() {
-  return <PremiumWebsite />;
+  return <WebsiteEditor />;
 }
