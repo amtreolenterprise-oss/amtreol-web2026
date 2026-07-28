@@ -1,38 +1,36 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Reveal } from "./Reveal";
 
+/** Cinematic Process Journey - Premium manufacturing visualization */
 export function ManufacturingJourney() {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start end", "end center"],
+    offset: ["start end", "end start"],
   });
 
-  const opacity = useTransform(scrollYProgress, [0, 0.3, 1], [0, 1, 0.6]);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.8, 1, 1.1]);
-
   return (
-    <section ref={containerRef} className="section manufacturing-journey">
+    <section ref={containerRef} className="section dark-band">
       <Reveal>
         <div className="journey-header">
-          <div className="eyebrow">Manufacturing Journey</div>
-          <h2>From granules to protected material.</h2>
-          <p>
-            A cinematic transformation showing how raw polymer becomes engineered protection.
+          <div className="eyebrow">Cinematic Process Journey</div>
+          <h2>Engineered Protection, Step by Step</h2>
+          <p style={{ maxWidth: 680, margin: "16px auto 0" }}>
+            Witness the precision manufacturing process that transforms raw polymers into engineered protection solutions — each stage designed for quality, consistency, and application-specific performance.
           </p>
         </div>
       </Reveal>
 
       <div className="journey-timeline">
-        {/* Stage 1: Granules */}
+        {/* Stage 1: Raw Materials */}
         <motion.div
           className="journey-stage"
           style={{
-            opacity: useTransform(scrollYProgress, [0, 0.15, 0.25], [0.3, 1, 0.6]),
-            scale: useTransform(scrollYProgress, [0, 0.2], [0.8, 1]),
+            opacity: useTransform(scrollYProgress, [0, 0.1, 0.25], [0.4, 1, 0.7]),
+            scale: useTransform(scrollYProgress, [0, 0.15], [0.9, 1]),
           }}
         >
           <div className="stage-visual granules-zone">
@@ -44,27 +42,27 @@ export function ManufacturingJourney() {
           </div>
           <div className="stage-label">
             <div className="stage-num">01</div>
-            <div className="stage-name">Raw Granules</div>
-            <div className="stage-desc">Polymer pellets enter processing</div>
+            <div className="stage-name">Precision Raw Materials</div>
+            <div className="stage-desc">Polymer pellets and additives selected for your specific application requirements</div>
           </div>
         </motion.div>
 
-        {/* Arrow / Flow */}
+        {/* Arrow with premium design */}
         <motion.div
           className="journey-arrow"
           style={{
-            opacity: useTransform(scrollYProgress, [0.1, 0.3], [0, 1]),
+            opacity: useTransform(scrollYProgress, [0.1, 0.25], [0.3, 1]),
           }}
         >
           ↓
         </motion.div>
 
-        {/* Stage 2: Film Layer */}
+        {/* Stage 2: Film Extrusion */}
         <motion.div
           className="journey-stage"
           style={{
-            opacity: useTransform(scrollYProgress, [0.2, 0.4, 0.5], [0.3, 1, 0.6]),
-            scale: useTransform(scrollYProgress, [0.2, 0.45], [0.8, 1]),
+            opacity: useTransform(scrollYProgress, [0.2, 0.35, 0.5], [0.4, 1, 0.7]),
+            scale: useTransform(scrollYProgress, [0.25, 0.4], [0.9, 1]),
           }}
         >
           <div className="stage-visual film-zone">
@@ -73,8 +71,8 @@ export function ManufacturingJourney() {
           </div>
           <div className="stage-label">
             <div className="stage-num">02</div>
-            <div className="stage-name">Film Formation</div>
-            <div className="stage-desc">Transparent protective layer created</div>
+            <div className="stage-name">Precision Film Extrusion</div>
+            <div className="stage-desc">Micron-precise film formation with controlled thickness and properties</div>
           </div>
         </motion.div>
 
@@ -82,18 +80,18 @@ export function ManufacturingJourney() {
         <motion.div
           className="journey-arrow"
           style={{
-            opacity: useTransform(scrollYProgress, [0.35, 0.55], [0, 1]),
+            opacity: useTransform(scrollYProgress, [0.35, 0.5], [0.3, 1]),
           }}
         >
           ↓
         </motion.div>
 
-        {/* Stage 3: Roll Winding */}
+        {/* Stage 3: Quality Conversion */}
         <motion.div
           className="journey-stage"
           style={{
-            opacity: useTransform(scrollYProgress, [0.45, 0.65, 0.75], [0.3, 1, 0.6]),
-            scale: useTransform(scrollYProgress, [0.45, 0.7], [0.8, 1]),
+            opacity: useTransform(scrollYProgress, [0.45, 0.6, 0.75], [0.4, 1, 0.7]),
+            scale: useTransform(scrollYProgress, [0.5, 0.65], [0.9, 1]),
           }}
         >
           <div className="stage-visual roll-zone">
@@ -103,8 +101,8 @@ export function ManufacturingJourney() {
           </div>
           <div className="stage-label">
             <div className="stage-num">03</div>
-            <div className="stage-name">Roll Winding</div>
-            <div className="stage-desc">Film winds into production roll</div>
+            <div className="stage-name">Precision Conversion</div>
+            <div className="stage-desc">Controlled slitting, bag making, and product-specific formatting</div>
           </div>
         </motion.div>
 
@@ -112,18 +110,18 @@ export function ManufacturingJourney() {
         <motion.div
           className="journey-arrow"
           style={{
-            opacity: useTransform(scrollYProgress, [0.6, 0.8], [0, 1]),
+            opacity: useTransform(scrollYProgress, [0.6, 0.75], [0.3, 1]),
           }}
         >
           ↓
         </motion.div>
 
-        {/* Stage 4: Final Product */}
+        {/* Stage 4: Final Quality Assurance */}
         <motion.div
           className="journey-stage"
           style={{
-            opacity: useTransform(scrollYProgress, [0.7, 0.9, 1], [0.3, 1, 1]),
-            scale: useTransform(scrollYProgress, [0.7, 0.95], [0.8, 1]),
+            opacity: useTransform(scrollYProgress, [0.7, 0.85, 1], [0.4, 1, 1]),
+            scale: useTransform(scrollYProgress, [0.75, 0.9], [0.9, 1]),
           }}
         >
           <div className="stage-visual product-zone">
@@ -132,16 +130,16 @@ export function ManufacturingJourney() {
           </div>
           <div className="stage-label">
             <div className="stage-num">04</div>
-            <div className="stage-name">Protection Ready</div>
-            <div className="stage-desc">Engineered packaging dispatched</div>
+            <div className="stage-name">Final Quality Verification</div>
+            <div className="stage-desc">Comprehensive testing, documentation, and certification for your application</div>
           </div>
         </motion.div>
       </div>
 
       <Reveal delay={0.2}>
-        <p className="journey-footer">
-          Every stage is controlled. Every micron is verified. Every dispatch includes COA.
-        </p>
+        <div className="journey-footer">
+          Every stage is precision-controlled. Every micron is verified. Every dispatch includes comprehensive documentation and certification for your specific application requirements.
+        </div>
       </Reveal>
     </section>
   );
