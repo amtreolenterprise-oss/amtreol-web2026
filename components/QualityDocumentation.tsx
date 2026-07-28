@@ -2,24 +2,87 @@
 
 import { Reveal } from "./Reveal";
 
+/** Document-Control Interface - Premium quality documentation system */
 export function QualityDocumentation() {
   return (
-    <section className="section quality-docs">
+    <section className="section">
       <Reveal>
         <div className="section-header-center">
-          <div className="eyebrow">Quality & Documentation</div>
-          <h2>Documentation you can trust.</h2>
-          <p>
-            Original Certificate of Analysis provided with every dispatch.
-            Premium documentation available for serious inquiries.
+          <div className="eyebrow">Document-Control Interface</div>
+          <h2>Precision Quality Documentation System</h2>
+          <p style={{ maxWidth: 720, margin: "16px auto 0" }}>
+            Comprehensive documentation and certification for your quality assurance requirements — each document engineered to provide complete traceability, technical specifications, and regulatory compliance for your industry.
           </p>
         </div>
       </Reveal>
 
-      <div className="docs-grid">
-        {/* Industry Capability Document */}
-        <Reveal delay={0.1}>
-          <div className="doc-card premium">
+      <div className="quality-dashboard-full">
+        {/* Quality Dashboard - Central control panel */}
+        <div className="dashboard-panel">
+          <div className="dashboard-header">
+            <h3>Quality Assurance Dashboard</h3>
+            <div className="status-indicator">
+              <div className="pulse-dot" />
+              <span>Active Verification</span>
+            </div>
+          </div>
+
+          <div className="dashboard-grid">
+            {/* Micron Verification */}
+            <div className="dashboard-check-card">
+              <div className="check-card-top">
+                <div className="check-card-label">Micron Precision</div>
+                <div className="check-card-status">
+                  <div className="check-icon">✓</div>
+                  <span>Verified</span>
+                </div>
+              </div>
+              <p className="check-card-detail">Thickness tested per batch with ±2% tolerance</p>
+            </div>
+
+            {/* Size Accuracy */}
+            <div className="dashboard-check-card">
+              <div className="check-card-top">
+                <div className="check-card-label">Dimensional Accuracy</div>
+                <div className="check-card-status">
+                  <div className="check-icon">✓</div>
+                  <span>Verified</span>
+                </div>
+              </div>
+              <p className="check-card-detail">Cut-to-fit dimensions with ±1mm tolerance</p>
+            </div>
+
+            {/* Seal Strength */}
+            <div className="dashboard-check-card">
+              <div className="check-card-top">
+                <div className="check-card-label">Seal Integrity</div>
+                <div className="check-card-status">
+                  <div className="check-icon">✓</div>
+                  <span>Tested</span>
+                </div>
+              </div>
+              <p className="check-card-detail">Load and drop tested for transit conditions</p>
+            </div>
+
+            {/* COA Support */}
+            <div className="dashboard-check-card">
+              <div className="check-card-top">
+                <div className="check-card-label">Documentation</div>
+                <div className="check-card-status">
+                  <div className="check-icon">✓</div>
+                  <span>Available</span>
+                </div>
+              </div>
+              <p className="check-card-detail">Original COA provided dispatch-wise</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Document Cards - Premium documentation system */}
+        <div className="docs-grid">
+          {/* Industry Capability Document */}
+          <div className="document-panel">
+            <div className="doc-stamp">ICD</div>
             <div className="doc-content">
               <div className="doc-header">
                 <div className="doc-icon">📋</div>
@@ -27,23 +90,21 @@ export function QualityDocumentation() {
               </div>
               <div className="doc-body">
                 <p className="doc-desc">
-                  Complete overview of Amtreol's manufacturing capability,
-                  product lines, and quality standards.
+                  Comprehensive overview of manufacturing capabilities, product systems, and quality standards — engineered for your industry requirements and regulatory compliance.
                 </p>
                 <div className="doc-meta">
-                  <span>Premium Document</span>
+                  <span>Premium Documentation</span>
                   <span>•</span>
                   <span>Available on Request</span>
                 </div>
               </div>
             </div>
-            <div className="doc-tab">ICD</div>
+            <div className="doc-tab">INDUSTRY CAPABILITY</div>
           </div>
-        </Reveal>
 
-        {/* Material Assurance Document */}
-        <Reveal delay={0.15}>
-          <div className="doc-card premium">
+          {/* Material Assurance Document */}
+          <div className="document-panel">
+            <div className="doc-stamp">MAD</div>
             <div className="doc-content">
               <div className="doc-header">
                 <div className="doc-icon">🔬</div>
@@ -51,55 +112,50 @@ export function QualityDocumentation() {
               </div>
               <div className="doc-body">
                 <p className="doc-desc">
-                  Technical specifications of raw materials and processing
-                  standards for industrial packaging.
+                  Technical specifications of raw materials, processing standards, and quality controls — providing complete traceability for your material compatibility requirements.
                 </p>
                 <div className="doc-meta">
-                  <span>Premium Document</span>
+                  <span>Technical Documentation</span>
                   <span>•</span>
                   <span>Available on Request</span>
                 </div>
               </div>
             </div>
-            <div className="doc-tab">MAD</div>
+            <div className="doc-tab">MATERIAL ASSURANCE</div>
           </div>
-        </Reveal>
 
-        {/* COA Sample */}
-        <Reveal delay={0.2}>
-          <div className="doc-card premium coa-sample">
+          {/* COA Sample */}
+          <div className="document-panel coa-sample">
             <div className="doc-watermark">
               SAMPLE FORMAT<br />
-              NOT ORIGINAL
+              NOT ORIGINAL DOCUMENT
             </div>
+            <div className="doc-stamp coa-tab">COA</div>
             <div className="doc-content">
               <div className="doc-header">
                 <div className="doc-icon">✓</div>
-                <div className="doc-title">Certificate of Analysis (COA)</div>
+                <div className="doc-title">Certificate of Analysis</div>
               </div>
               <div className="doc-body">
                 <p className="doc-desc">
-                  Original COA provided dispatch-wise with every order.
-                  Includes micron verification and quality test results.
+                  Original Certificate of Analysis provided dispatch-wise with every order — includes micron verification, quality test results, and batch traceability for your regulatory compliance.
                 </p>
                 <div className="doc-meta">
-                  <span>Dispatch-wise</span>
+                  <span>Dispatch-wise Documentation</span>
                   <span>•</span>
                   <span>Original Document</span>
                 </div>
               </div>
             </div>
-            <div className="doc-tab coa-tab">COA</div>
+            <div className="doc-tab coa-tab">CERTIFICATE OF ANALYSIS</div>
           </div>
-        </Reveal>
+        </div>
       </div>
 
-      <Reveal delay={0.3}>
+      <Reveal delay={0.2}>
         <div className="docs-note">
           <p>
-            <strong>Document Policy:</strong> Original Certificate of Analysis provided
-            with every dispatch. Industry Capability and Material Assurance documents
-            available for serious inquiries after discussion.
+            <strong>Documentation Policy:</strong> Original Certificate of Analysis provided with every dispatch. Industry Capability and Material Assurance documents available for qualified inquiries after technical discussion — engineered to support your quality assurance and regulatory compliance requirements.
           </p>
         </div>
       </Reveal>
