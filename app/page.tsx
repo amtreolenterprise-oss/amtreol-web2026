@@ -1,5 +1,5 @@
-import WebsiteEditor from "./website-editor";
+import LiveWebsiteEditor from "./live-editor";
 
 export default function Home() {
-  return <WebsiteEditor />;
+  return <LiveWebsiteEditor />;
 }
