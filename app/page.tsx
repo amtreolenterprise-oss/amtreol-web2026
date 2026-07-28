@@ -1,5 +1,5 @@
-import LiveWebsiteEditor from "./live-editor";
+import InstantEditor from "./instant-editor";
 
 export default function Home() {
-  return <LiveWebsiteEditor />;
+  return <InstantEditor />;
 }
