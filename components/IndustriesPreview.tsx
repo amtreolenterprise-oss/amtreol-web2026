@@ -1,61 +1,71 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import { Reveal } from "./Reveal";
+import { Industries3D } from "./3d/Scenes";
 import { INDUSTRIES } from "@/lib/site";
 
+/** Industries Application Scenes - Premium industry visualization */
 export function IndustriesPreview() {
-  const featuredIndustries = [
-    INDUSTRIES.find(i => i.name === "Chemical"),
-    INDUSTRIES.find(i => i.name === "Food Ingredients"),
-    INDUSTRIES.find(i => i.name === "Warehouse & Logistics"),
-    INDUSTRIES.find(i => i.name === "Water Bottle / Beverage"),
-    INDUSTRIES.find(i => i.name === "Export Packaging")
-  ].filter(Boolean);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeIndustry = INDUSTRIES[activeIndex];
 
   return (
-    <section className="section industries-preview">
+    <section className="section">
       <Reveal>
         <div className="section-header-center">
-          <div className="eyebrow">Industries We Serve</div>
-          <h2>Engineered for your industry.</h2>
-          <p>
-            Our packaging solutions are designed for specific material handling needs —
-            from chemical powders to beverage bottles and export shipments.
+          <div className="eyebrow">Industries Application Scenes</div>
+          <h2>Engineered for Your Industry</h2>
+          <p style={{ maxWidth: 720, margin: "16px auto 0" }}>
+            Discover how our engineered packaging solutions address the specific protection requirements of your industry — from material compatibility to regulatory compliance and application-specific challenges.
           </p>
         </div>
       </Reveal>
 
-      <div className="industries-grid">
-        {featuredIndustries.map((industry, i) => (
-          industry && (
-            <Reveal key={industry.name} delay={i * 0.05}>
-              <div className="industry-card">
-                <div className="industry-icon">{getIndustryIcon(industry.name)}</div>
-                <h3>{industry.name}</h3>
-                <p>{industry.tagline}</p>
+      <div className="industry-layout">
+        {/* 3D Industry Scene - Premium visualization */}
+        <div className="industry-scene">
+          <Industries3D />
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeIndustry.name}
+              className="industry-scene-info"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="industry-scene-header">
+                <div className="industry-scene-num">0{activeIndex + 1}</div>
+                <h3>{activeIndustry.name}</h3>
               </div>
-            </Reveal>
-          )
-        ))}
-      </div>
-
-      <Reveal delay={0.2}>
-        <div style={{ textAlign: "center", marginTop: 30 }}>
-          <Link className="button" href="/industries">All Industries</Link>
+              <p className="industry-scene-tagline">{activeIndustry.tagline}</p>
+              <Link href={`/industries#${activeIndustry.name.toLowerCase().replace(/\s+/g, '-')}`}>
+                Explore Applications →
+              </Link>
+            </motion.div>
+          </AnimatePresence>
         </div>
-      </Reveal>
+
+        {/* Industry Navigation - Premium selector */}
+        <div className="industry-list">
+          {INDUSTRIES.map((industry, i) => (
+            <button
+              key={industry.name}
+              className={`industry-list-item${i === activeIndex ? " active" : ""}`}
+              onClick={() => setActiveIndex(i)}
+            >
+              <span className="industry-list-num">0{i + 1}</span>
+              <div className="industry-list-info">
+                <span className="industry-list-name">{industry.name}</span>
+              </div>
+              <span className="industry-list-beam" />
+            </button>
+          ))}
+        </div>
+      </div>
     </section>
   );
-}
-
-function getIndustryIcon(industryName: string) {
-  const icons: Record<string, string> = {
-    "Chemical": "🧪",
-    "Food Ingredients": "🍲",
-    "Warehouse & Logistics": "📦",
-    "Water Bottle / Beverage": "💧",
-    "Export Packaging": "✈️"
-  };
-  return icons[industryName] || "🏭";
 }
