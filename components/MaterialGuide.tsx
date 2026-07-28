@@ -8,129 +8,123 @@ import { Reveal } from "./Reveal";
 const MATERIAL_TYPES = [
   {
     id: "powder",
-    label: "Powder / Granules",
+    label: "Powders & Granules",
     icon: "⚗️",
-    description: "Chemical powders, food ingredients, pharmaceutical granules, agricultural products",
-    question: "Packing powders or granules in containers, drums or bins?",
-    answer: "Powders and granules need contamination control and moisture barriers. Our liner solutions provide the right protection for your specific material characteristics.",
+    description: "Chemical powders, pharmaceutical granules, food ingredients, agricultural products",
+    question: "What protection does your powder or granule material require?",
+    answer: "Powders and granules demand precise contamination control and moisture barriers. Our engineered liner solutions provide application-specific protection tailored to your material's unique characteristics — from micron precision to static dissipation and oxygen barriers.",
     products: ["Liner Bags", "Gusset Liner Bags", "Liner Tube"],
     recommended: "Liner Bags",
     href: "/products#liner-bags"
   },
   {
     id: "bottles",
-    label: "Bottles / Bundles",
+    label: "Bottles & Consumer Products",
     icon: "💧",
-    description: "Water bottles, beverage containers, retail multi-packs, consumer goods",
-    question: "Bundling bottles, cartons or consumer products?",
-    answer: "Bottles and consumer products need tight, professional bundling that maintains integrity during transport and looks shelf-ready.",
+    description: "Beverage bottles, retail packaging, consumer goods, multi-packs",
+    question: "How should your bottles or consumer products be protected?",
+    answer: "Bottles and consumer products require professional bundling that maintains integrity during transport while presenting a premium appearance. Our shrink and stretch film systems provide engineered solutions for retail-ready packaging, tamper evidence, and product protection across various industries.",
     products: ["Shrink Film", "Stretch Film"],
     recommended: "Shrink Film",
     href: "/products#shrink-film"
   },
   {
     id: "pallets",
-    label: "Pallets / Cartons",
+    label: "Pallets & Bulk Shipments",
     icon: "📦",
-    description: "Warehouse pallets, export cartons, bulk shipments, industrial goods",
-    question: "Wrapping pallets or securing bulk shipments?",
-    answer: "Pallets and bulk shipments need load stability and protection during transit. Our stretch films provide engineered cling and puncture resistance.",
+    description: "Warehouse pallets, export shipments, industrial goods, bulk materials",
+    question: "What load stability and protection does your pallet require?",
+    answer: "Pallets and bulk shipments demand engineered load stability and transit protection. Our premium stretch films deliver superior cling, puncture resistance, and load containment — designed for your specific weight requirements, environmental conditions, and distribution challenges.",
     products: ["Stretch Film", "Shrink Film"],
     recommended: "Stretch Film",
     href: "/products#stretch-film"
   },
   {
     id: "drums",
-    label: "Drum / Bin / Box",
+    label: "Drums & Industrial Containers",
     icon: "🛢️",
-    description: "Chemical drums, food bins, industrial containers, bulk boxes",
-    question: "Lining drums, bins or boxes for storage and transport?",
-    answer: "Drums and containers need inner protection that prevents contamination and maintains material integrity. Our custom liners provide the right barrier for your specific container.",
+    description: "Chemical drums, food-grade bins, industrial containers, bulk storage",
+    question: "What barrier protection does your drum or container need?",
+    answer: "Industrial drums and containers require precision inner protection to prevent contamination and maintain material integrity. Our custom-engineered liners provide application-specific barriers — from chemical resistance to food-grade compliance — tailored to your container specifications and material requirements.",
     products: ["Liner Bags", "Gusset Liner Bags"],
     recommended: "Liner Bags",
     href: "/products#liner-bags"
   },
   {
     id: "custom",
-    label: "Custom Requirement",
+    label: "Specialized Applications",
     icon: "🔧",
-    description: "Special materials, unique processes, climate-specific needs",
-    question: "Have a unique packaging challenge?",
-    answer: "Special applications need engineered solutions. Our custom films can be built to your exact specifications for micron, width, color and additives.",
+    description: "Unique materials, climate-specific needs, specialized processes",
+    question: "What specialized packaging solution do you require?",
+    answer: "Specialized applications demand engineered solutions. Our custom industrial films can be precisely built to your exact specifications — including micron thickness, width, color, UV protection, anti-static properties, and specialized additives for unique environmental or material compatibility requirements.",
     products: ["Custom Industrial Films"],
     recommended: "Custom Industrial Films",
     href: "/products#custom-industrial-films"
   }
 ] as const;
 
+/** Application Guidance System - Premium material selection interface */
 export function MaterialGuide() {
   const [active, setActive] = useState(0);
   const current = MATERIAL_TYPES[active];
 
   return (
-    <section className="section material-guide">
+    <section className="section">
       <Reveal>
         <div className="section-header-center">
-          <div className="eyebrow">Made for Your Material</div>
-          <h2>Find the right protection for your material.</h2>
-          <p style={{ marginTop: 16, maxWidth: 560, margin: "16px auto 0" }}>
-            Select your material type below — we'll recommend the best packaging solution
-            for your specific protection needs.
+          <div className="eyebrow">Application Guidance System</div>
+          <h2>Engineered Protection for Your Application</h2>
+          <p style={{ maxWidth: 640, margin: "16px auto 0" }}>
+            Select your material type to discover the optimal packaging solution — engineered for your specific protection requirements, environmental conditions, and industry standards.
           </p>
         </div>
       </Reveal>
 
-      <div className="material-guide-grid">
-        {/* Material type selector */}
-        <div className="material-options">
+      <div className="guide-grid">
+        {/* Premium material type selector */}
+        <div className="guide-options">
           {MATERIAL_TYPES.map((material, i) => (
             <button
               key={material.id}
-              className={`material-option${i === active ? " active" : ""}`}
+              className={`guide-option${i === active ? " active" : ""}`}
               onClick={() => setActive(i)}
-              onMouseEnter={() => setActive(i)}
             >
-              <span className="material-icon">{material.icon}</span>
-              <span className="material-label">{material.label}</span>
-              <i className="material-beam" />
+              <span className="guide-icon">{material.icon}</span>
+              <span className="guide-label">{material.label}</span>
+              <span className="guide-beam" />
             </button>
           ))}
         </div>
 
-        {/* Answer panel */}
+        {/* Premium answer panel with application context */}
         <AnimatePresence mode="wait">
           <motion.div
             key={current.id}
-            className="material-answer"
-            initial={{ opacity: 0, y: 20 }}
+            className="guide-answer"
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="material-answer-header">
-              <span className="material-icon-large">{current.icon}</span>
-              <h3>{current.label}</h3>
-              <p className="material-description">{current.description}</p>
+            <div className="guide-answer-question">
+              {current.question}
             </div>
-            <div className="material-answer-content">
-              <div className="material-question">{current.question}</div>
-              <div className="material-answer">{current.answer}</div>
-              <div className="material-products">
-                <div className="material-products-label">Recommended Products</div>
-                <div className="material-products-list">
-                  {current.products.map((product) => (
-                    <span key={product} className="material-product">{product}</span>
-                  ))}
-                </div>
+            <div className="guide-answer-text">
+              {current.answer}
+            </div>
+            <div className="guide-answer-product">
+              <div>
+                <div className="guide-answer-label">Recommended Solution</div>
+                <div className="guide-answer-name">{current.recommended}</div>
               </div>
-              <div className="material-cta">
-                <Link className="button primary" href="/about-contact#quote">
-                  Discuss {current.label} Packaging
-                </Link>
-                <Link className="button" href={current.href}>
-                  View {current.recommended}
-                </Link>
-              </div>
+            </div>
+            <div style={{ display: "flex", gap: 12, marginTop: 24, flexWrap: "wrap" }}>
+              <Link className="button primary" href="/about-contact#quote">
+                Get Custom Solution →
+              </Link>
+              <Link className="button" href={current.href}>
+                Explore {current.recommended} →
+              </Link>
             </div>
           </motion.div>
         </AnimatePresence>
