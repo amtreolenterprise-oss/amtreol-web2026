@@ -1,4 +1,4 @@
- "use client";
+﻿ "use client";
 
 import { useRef, useMemo, useEffect } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
@@ -136,7 +136,7 @@ function IndustrialProductionElements() {
         <FilmRoll color="#7a8ba4" length={1.6} radius={0.52} rotation={[-0.18, -0.45, 0.3]} premium />
       </Floaty>
 
-      {/* Liner tube roll - royal violet accent */
+      {/* Liner tube roll - royal violet accent */}}
       <Floaty position={[2.6, 1.6, -2.4]} amp={0.22} speed={0.6}>
         <FilmRoll color="#5a3d8e" length={1.4} radius={0.36} rotation={[0.4, 0.15, -0.35]} premium />
       </Floaty>
@@ -224,3 +224,5 @@ export function HeroScene() {
     </div>
   );
 }
+
+
