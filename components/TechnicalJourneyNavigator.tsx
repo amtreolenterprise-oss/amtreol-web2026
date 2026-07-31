@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 /** Premium technical journey navigator that highlights the current section during scroll */
 export function TechnicalJourneyNavigator() {
   const pathname = usePathname();
-  const [activeStage, setActiveStage] = useState(0);
+  const [activeStage] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
 
   // Hide on mobile for cleaner experience

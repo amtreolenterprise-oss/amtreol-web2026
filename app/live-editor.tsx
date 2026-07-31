@@ -2,15 +2,103 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { AnimatePresence, motion } from 'framer-motion';
 import dynamic from 'next/dynamic';
+import type { ProductSceneKey } from '@/components/3d/ProductScenes';
 
 // Dynamic imports for 3D components
 const Hero3D = dynamic(() => import("@/components/3d/Scenes").then(m => m.Hero3D), { ssr: false });
 const ProductScene = dynamic(() => import("@/components/3d/Scenes").then(m => m.Product3D), { ssr: false });
 
+type StringKeys<T> = { [K in keyof T]: T[K] extends string ? K : never }[keyof T];
+
+type BrandEditable = {
+  name: string;
+  tagline: string;
+  description: string;
+  location: string;
+};
+
+type HeroEditable = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  ctaPrimary: string;
+  ctaSecondary: string;
+};
+
+type ProductEditable = {
+  name: string;
+  tagline: string;
+  description: string;
+  applications: string[];
+  customization: string[];
+};
+
+type BrandConfig = BrandEditable & {
+  contact: { whatsapp: string; email: string };
+};
+
+type HeroConfig = HeroEditable & {
+  microProof: string[];
+};
+
+type ProductConfig = ProductEditable & {
+  id: ProductSceneKey;
+};
+
+type MaterialTypeConfig = {
+  id: string;
+  label: string;
+  icon: string;
+  description: string;
+  question: string;
+  answer: string;
+  products: string[];
+};
+
+type ProtectionPanel = [string, string];
+
+type DocumentConfig = {
+  id: string;
+  title: string;
+  description: string;
+  type: string;
+  availability: string;
+  watermark?: string;
+};
+
+type InquiryFieldConfig = {
+  id: string;
+  label: string;
+  type: string;
+  required?: boolean;
+  options?: string[];
+  placeholder?: string;
+};
+
+type InquiryFormConfig = {
+  title: string;
+  description: string;
+  fields: {
+    required: InquiryFieldConfig[];
+    optional: InquiryFieldConfig[];
+  };
+  cta: string;
+  note: string;
+};
+
+type Config = {
+  brand: BrandConfig;
+  hero: HeroConfig;
+  products: ProductConfig[];
+  materialTypes: MaterialTypeConfig[];
+  protectionSystem: ProtectionPanel[];
+  documents: DocumentConfig[];
+  inquiryForm: InquiryFormConfig;
+};
+
 // Default website configuration
-const DEFAULT_CONFIG = {
+const DEFAULT_CONFIG: Config = {
   brand: {
     name: "Amtreol Enterprise",
     tagline: "Engineered Industrial Protection",
@@ -71,7 +159,7 @@ const DEFAULT_CONFIG = {
       customization: ["Lay-flat width", "Micron", "Color", "Roll length"]
     },
     {
-      id: "custom-films",
+      id: "custom-industrial-films",
       name: "Custom Industrial Films",
       tagline: "Your application. Your film. Engineered.",
       description: "Application-based films built to your specification — micron, width, color and additive options matched to your material, process and climate.",
@@ -185,8 +273,7 @@ const DEFAULT_CONFIG = {
 export default function LiveWebsiteEditor() {
   const [config, setConfig] = useState(DEFAULT_CONFIG);
   const [activeProduct, setActiveProduct] = useState(0);
-  const [activeMaterial, setActiveMaterial] = useState(0);
-  const [formData, setFormData] = useState({
+  const [, setFormData] = useState({
     name: "",
     mobile: "",
     product: config.products[0].name,
@@ -214,21 +301,21 @@ export default function LiveWebsiteEditor() {
     const savedConfig = localStorage.getItem('amtreolConfig');
     if (savedConfig) {
       try {
-        setConfig(JSON.parse(savedConfig));
-      } catch (e) {
-        console.error("Error loading saved config", e);
+        setConfig(JSON.parse(savedConfig) as Config);
+      } catch {
+        console.error("Error loading saved config");
       }
     }
   }, []);
 
   // Save config to localStorage
-  const saveConfig = (newConfig) => {
+  const saveConfig = (newConfig: Config) => {
     setConfig(newConfig);
     localStorage.setItem('amtreolConfig', JSON.stringify(newConfig));
   };
 
   // Edit a specific section
-  const startEditing = (section, value) => {
+  const startEditing = (section: string, value: string) => {
     setEditSection(section);
     setEditValue(value);
     setIsEditing(true);
@@ -238,25 +325,32 @@ export default function LiveWebsiteEditor() {
   const applyChanges = () => {
     try {
       if (editSection) {
-        const newConfig = JSON.parse(JSON.stringify(config));
+        const newConfig = JSON.parse(JSON.stringify(config)) as Config;
 
         // Update the specific section
         if (editSection.startsWith('hero.')) {
-          const key = editSection.split('.')[1];
-          newConfig.hero[key] = editValue;
+          const key = editSection.split('.')[1] as keyof HeroEditable;
+          if (key) {
+            newConfig.hero[key] = editValue;
+          }
         } else if (editSection.startsWith('brand.')) {
-          const key = editSection.split('.')[1];
-          newConfig.brand[key] = editValue;
+          const key = editSection.split('.')[1] as keyof BrandEditable;
+          if (key) {
+            newConfig.brand[key] = editValue;
+          }
         } else if (editSection.startsWith('products[')) {
-          const index = parseInt(editSection.match(/\d+/)[0]);
-          const key = editSection.split('.')[1];
-          newConfig.products[index][key] = editValue;
+          const match = editSection.match(/\d+/);
+          const index = match ? Number(match[0]) : NaN;
+          const key = editSection.split('.')[1] as StringKeys<ProductEditable>;
+          if (Number.isInteger(index) && key && newConfig.products[index]) {
+            newConfig.products[index][key] = editValue;
+          }
         }
 
         saveConfig(newConfig);
       }
       setIsEditing(false);
-    } catch (error) {
+    } catch {
       alert("Error applying changes. Please check your input.");
     }
   };

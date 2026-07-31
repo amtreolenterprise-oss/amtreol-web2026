@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { QuoteForm } from "@/components/QuoteForm";
-import { CONTACT, whatsappLink, COMPANY_STRENGTHS } from "@/lib/site";
+import { COMPANY_STRENGTHS } from "@/lib/site";
 
 export function AboutContactClient() {
   return (
@@ -103,7 +103,7 @@ export function AboutContactClient() {
               <div className="eyebrow">Start Your Inquiry</div>
               <h2>Tell us your material.<br />We&apos;ll suggest the right protection.</h2>
               <p style={{ marginTop: 16, marginBottom: 32, lineHeight: 1.7 }}>
-                Share your basic details and we'll guide you through the right packaging solution.
+                Share your basic details and we’ll guide you through the right packaging solution.
                 Our team will discuss your specific requirements for size, micron, and protection needs.
               </p>
             </Reveal>

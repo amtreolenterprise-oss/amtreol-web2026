@@ -26,7 +26,7 @@ export function FinalCTA() {
 
         {/* Premium quote form - simplified for conversion */}
         <div className="quote-form">
-          <div style={{ textAlign: "center", marginBottom: var(--s-4) }}>
+          <div style={{ textAlign: "center", marginBottom: "var(--s-4)" }}>
             <h4 style={{ fontSize: 14, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 8 }}>
               Quick Packaging Assessment
             </h4>
@@ -71,7 +71,7 @@ export function FinalCTA() {
             </div>
           </div>
 
-          <div style={{ display: "flex", justifyContent: "center", marginTop: var(--s-4) }}>
+          <div style={{ display: "flex", justifyContent: "center", marginTop: "var(--s-4)" }}>
             <Link className="button primary" href="/about-contact#quote" style={{ width: "100%", maxWidth: 320 }}>
               Request Custom Solution →
             </Link>

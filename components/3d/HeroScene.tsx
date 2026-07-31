@@ -1,7 +1,7 @@
 ﻿ "use client";
 
-import { useRef, useMemo, useEffect } from "react";
-import { useFrame, useThree } from "@react-three/fiber";
+import { useRef, useMemo } from "react";
+import { useFrame } from "@react-three/fiber";
 import { Environment, ContactShadows, MeshTransmissionMaterial } from "@react-three/drei";
 import * as THREE from "three";
 import { SceneCanvas } from "./SceneCanvas";
@@ -131,12 +131,12 @@ function IndustrialProductionElements() {
         <FilmRoll color="#90afc3" length={1.8} radius={0.45} rotation={[0.25, 0.35, 0.15]} premium />
       </Floaty>
 
-      {/* Shrink film roll - graphite */
+      {/* Shrink film roll - graphite */}
       <Floaty position={[3.0, -0.8, -1.2]} amp={0.18} speed={0.45}>
         <FilmRoll color="#7a8ba4" length={1.6} radius={0.52} rotation={[-0.18, -0.45, 0.3]} premium />
       </Floaty>
 
-      {/* Liner tube roll - royal violet accent */}}
+      {/* Liner tube roll - royal violet accent */}
       <Floaty position={[2.6, 1.6, -2.4]} amp={0.22} speed={0.6}>
         <FilmRoll color="#5a3d8e" length={1.4} radius={0.36} rotation={[0.4, 0.15, -0.35]} premium />
       </Floaty>
@@ -153,7 +153,6 @@ function IndustrialProductionElements() {
 function PremiumUniverse() {
   const group = useRef<THREE.Group>(null);
   const mouse = useRef({ x: 0, y: 0 });
-  const { viewport } = useThree();
   const cameraRef = useRef<THREE.PerspectiveCamera>(null);
 
   useFrame(({ pointer, clock }) => {

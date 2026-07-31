@@ -2,8 +2,31 @@
 
 import { useState, useEffect } from 'react';
 
+type StringKeys<T> = { [K in keyof T]: T[K] extends string ? K : never }[keyof T];
+
+type HeroConfig = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  ctaPrimary: string;
+  ctaSecondary: string;
+  microProof: string[];
+};
+
+type ProductConfig = {
+  id: string;
+  name: string;
+  tagline: string;
+  application: string;
+};
+
+type Config = {
+  hero: HeroConfig;
+  products: ProductConfig[];
+};
+
 // Default configuration that matches the existing Vercel deployment
-const DEFAULT_CONFIG = {
+const DEFAULT_CONFIG: Config = {
   hero: {
     eyebrow: "INDUSTRIAL PROTECTION SYSTEMS",
     title: "Beyond Bags.\\nEngineered Industrial Protection.",
@@ -44,7 +67,7 @@ const DEFAULT_CONFIG = {
       application: "On-line bag making and converting"
     },
     {
-      id: "custom-films",
+      id: "custom-industrial-films",
       name: "Custom Industrial Films",
       tagline: "Your application. Your film. Engineered.",
       application: "Specialized applications and unique requirements"
@@ -65,21 +88,21 @@ export default function WebsiteEditor() {
     const savedConfig = localStorage.getItem('amtreolConfig');
     if (savedConfig) {
       try {
-        setConfig(JSON.parse(savedConfig));
-      } catch (e) {
-        console.error("Error loading config", e);
+        setConfig(JSON.parse(savedConfig) as Config);
+      } catch {
+        console.error("Error loading config");
       }
     }
   }, []);
 
   // Save configuration
-  const saveConfig = (newConfig) => {
+  const saveConfig = (newConfig: Config) => {
     setConfig(newConfig);
     localStorage.setItem('amtreolConfig', JSON.stringify(newConfig));
   };
 
   // Start editing a section
-  const startEditing = (section, value) => {
+  const startEditing = (section: string, value: string) => {
     setEditSection(section);
     setEditValue(value);
     setIsEditing(true);
@@ -88,20 +111,25 @@ export default function WebsiteEditor() {
   // Apply changes
   const applyChanges = () => {
     try {
-      const newConfig = JSON.parse(JSON.stringify(config));
+      const newConfig = JSON.parse(JSON.stringify(config)) as Config;
 
       if (editSection.startsWith('hero.')) {
-        const key = editSection.split('.')[1];
-        newConfig.hero[key] = editValue;
+        const key = editSection.split('.')[1] as StringKeys<HeroConfig>;
+        if (key) {
+          newConfig.hero[key] = editValue;
+        }
       } else if (editSection.startsWith('products[')) {
-        const index = parseInt(editSection.match(/\d+/)[0]);
-        const key = editSection.split('.')[1];
-        newConfig.products[index][key] = editValue;
+        const match = editSection.match(/\d+/);
+        const index = match ? Number(match[0]) : NaN;
+        const key = editSection.split('.')[1] as StringKeys<ProductConfig>;
+        if (Number.isInteger(index) && key && newConfig.products[index]) {
+          newConfig.products[index][key] = editValue;
+        }
       }
 
       saveConfig(newConfig);
       setIsEditing(false);
-    } catch (error) {
+    } catch {
       alert("Error applying changes. Please check your input.");
     }
   };

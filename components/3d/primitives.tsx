@@ -43,16 +43,16 @@ export function Floaty({
 }
 
 /** Liner bag form — clean and technical */
-export function LinerBag({ w = 1, h = 1.8, d = 0.4 }: { w?: number; h?: number; d?: number }) {
+export function LinerBag({ w = 1, h = 1.8, d = 0.4, premium = false }: { w?: number; h?: number; d?: number; premium?: boolean }) {
   return (
     <group>
       {/* Main bag body */}
       <mesh castShadow>
         <boxGeometry args={[w, h, d]} />
         <meshStandardMaterial
-          color="#f0f4f7"
-          metalness={0.1}
-          roughness={0.3}
+          color={premium ? "#eef4f8" : "#f0f4f7"}
+          metalness={premium ? 0.2 : 0.1}
+          roughness={premium ? 0.2 : 0.3}
           side={THREE.DoubleSide}
         />
       </mesh>
@@ -81,12 +81,14 @@ export function FilmRoll({
   color = "#8fd4ec",
   length = 1.5,
   radius = 0.4,
-  rotation = [0, 0, 0]
+  rotation = [0, 0, 0],
+  premium = false
 }: {
   color?: string;
   length?: number;
   radius?: number;
   rotation?: [number, number, number];
+  premium?: boolean;
 }) {
   return (
     <group rotation={rotation}>
@@ -102,8 +104,8 @@ export function FilmRoll({
         <meshStandardMaterial
           color={color}
           transparent
-          opacity={0.85}
-          metalness={0.2}
+          opacity={premium ? 0.9 : 0.85}
+          metalness={premium ? 0.3 : 0.2}
           roughness={0.1}
           side={THREE.DoubleSide}
         />
@@ -123,7 +125,7 @@ export function FilmRoll({
 }
 
 /** Granules — subtle particle system */
-export function Granules({ count = 200, spread = 8 }: { count?: number; spread?: number }) {
+export function Granules({ count = 200, spread = 8, size = 0.05 }: { count?: number; spread?: number; size?: number }) {
   const particles = useMemo(() => {
     const positions = new Float32Array(count * 3);
     const sizes = new Float32Array(count);
@@ -196,7 +198,7 @@ export function Granules({ count = 200, spread = 8 }: { count?: number; spread?:
         />
       </bufferGeometry>
       <pointsMaterial
-        size={0.05}
+        size={size}
         vertexColors
         transparent
         opacity={0.8}
