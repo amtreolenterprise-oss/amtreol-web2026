@@ -3,7 +3,6 @@
 import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { Text } from "@react-three/drei";
 
 /** Premium floating animation with controlled, elegant motion */
 export function Floaty({
@@ -124,8 +123,19 @@ export function FilmRoll({
   );
 }
 
-/** Granules — subtle particle system */
-export function Granules({ count = 200, spread = 8, size = 0.05 }: { count?: number; spread?: number; size?: number }) {
+/** Granules — subtle particle system. `animate=false` renders a static
+    field (reduced motion / weak devices). */
+export function Granules({
+  count = 200,
+  spread = 8,
+  size = 0.05,
+  animate = true
+}: {
+  count?: number;
+  spread?: number;
+  size?: number;
+  animate?: boolean;
+}) {
   const particles = useMemo(() => {
     const positions = new Float32Array(count * 3);
     const sizes = new Float32Array(count);
@@ -152,24 +162,23 @@ export function Granules({ count = 200, spread = 8, size = 0.05 }: { count?: num
   const ref = useRef<THREE.Points>(null);
 
   useFrame(({ clock }) => {
-    if (ref.current) {
-      const positions = ref.current.geometry.attributes.position.array;
-      const time = clock.getElapsedTime();
+    if (!ref.current || !animate) return;
+    const positions = ref.current.geometry.attributes.position.array;
+    const time = clock.getElapsedTime();
 
-      for (let i = 0; i < count; i++) {
-        // Very subtle, slow movement
-        positions[i * 3 + 1] += Math.sin(time * 0.3 + i) * 0.0005;
-        positions[i * 3] += Math.cos(time * 0.2 + i) * 0.0003;
-        positions[i * 3 + 2] += Math.sin(time * 0.4 + i) * 0.0002;
+    for (let i = 0; i < count; i++) {
+      // Very subtle, slow movement
+      positions[i * 3 + 1] += Math.sin(time * 0.3 + i) * 0.0005;
+      positions[i * 3] += Math.cos(time * 0.2 + i) * 0.0003;
+      positions[i * 3 + 2] += Math.sin(time * 0.4 + i) * 0.0002;
 
-        // Reset if particles drift too far
-        if (positions[i * 3 + 1] < -spread * 0.4) {
-          positions[i * 3 + 1] = spread * 0.3;
-        }
+      // Reset if particles drift too far
+      if (positions[i * 3 + 1] < -spread * 0.4) {
+        positions[i * 3 + 1] = spread * 0.3;
       }
-
-      ref.current.geometry.attributes.position.needsUpdate = true;
     }
+
+    ref.current.geometry.attributes.position.needsUpdate = true;
   });
 
   return (
@@ -206,31 +215,5 @@ export function Granules({ count = 200, spread = 8, size = 0.05 }: { count?: num
         depthWrite={false}
       />
     </points>
-  );
-}
-
-/** Technical text label */
-export function TechLabel({
-  text,
-  position = [0, 0, 0],
-  size = 0.2,
-  color = "#4a5568"
-}: {
-  text: string;
-  position?: [number, number, number];
-  size?: number;
-  color?: string;
-}) {
-  return (
-    <Text
-      position={position}
-      fontSize={size}
-      color={color}
-      anchorX="center"
-      anchorY="middle"
-      font="/fonts/Inter-Regular.woff"
-    >
-      {text}
-    </Text>
   );
 }

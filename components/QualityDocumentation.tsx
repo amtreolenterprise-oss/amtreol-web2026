@@ -1,12 +1,13 @@
 "use client";
 
 import { Reveal } from "./Reveal";
+import { MotionReveal } from "@/lib/motion/MotionReveal";
 
 /** Document-Control Interface - Premium quality documentation system */
 export function QualityDocumentation() {
   return (
     <section className="section">
-      <Reveal>
+      <MotionReveal>
         <div className="section-header-center">
           <div className="eyebrow">Document-Control Interface</div>
           <h2>Precision Quality Documentation System</h2>
@@ -14,7 +15,7 @@ export function QualityDocumentation() {
             Comprehensive documentation and certification for your quality assurance requirements — each document engineered to provide complete traceability, technical specifications, and regulatory compliance for your industry.
           </p>
         </div>
-      </Reveal>
+      </MotionReveal>
 
       <div className="quality-dashboard-full">
         {/* Quality Dashboard - Central control panel */}

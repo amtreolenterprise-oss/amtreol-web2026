@@ -2,10 +2,11 @@
 
 import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Environment, ContactShadows, Float } from "@react-three/drei";
+import { ContactShadows, Float } from "@react-three/drei";
 import * as THREE from "three";
 import { SceneCanvas } from "./SceneCanvas";
 import { FilmRoll, LinerBag, Granules } from "./primitives";
+import { LocalEnvironment } from "./LocalEnvironment";
 
 const filmMat = (color: string, opacity = 0.9) => (
   <meshPhysicalMaterial
@@ -370,7 +371,7 @@ export function ProductScene({ id }: { id: ProductSceneKey }) {
       <Float speed={1.2} rotationIntensity={0.08} floatIntensity={0.25}>
         <Anim />
       </Float>
-      <Environment preset="city" />
+      <LocalEnvironment />
       <fog attach="fog" args={["#e9eef1", 8, 17]} />
     </SceneCanvas>
   );

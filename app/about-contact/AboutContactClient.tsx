@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { QuoteForm } from "@/components/QuoteForm";
-import { COMPANY_STRENGTHS } from "@/lib/site";
+import { Certifications } from "@/components/Certifications";
+import { COMPANY_STRENGTHS, CONTACT, COMPANY, whatsappLink, telLink, mailLink } from "@/lib/site";
 
 export function AboutContactClient() {
   return (
@@ -88,6 +89,11 @@ export function AboutContactClient() {
         </Reveal>
       </section>
 
+      {/* ISO & Compliance */}
+      <section className="section" style={{ paddingTop: 0 }}>
+        <Certifications />
+      </section>
+
       {/* Contact Section */}
       <section className="section" id="quote" style={{ scrollMarginTop: 90, background: "var(--bg-2)" }}>
         <div style={{
@@ -97,15 +103,66 @@ export function AboutContactClient() {
           maxWidth: 1200,
           margin: "0 auto"
         }}>
-          {/* Left: Premium Inquiry Introduction */}
+          {/* Left: Premium Inquiry Introduction + Direct contact */}
           <div>
             <Reveal>
               <div className="eyebrow">Start Your Inquiry</div>
               <h2>Tell us your material.<br />We&apos;ll suggest the right protection.</h2>
               <p style={{ marginTop: 16, marginBottom: 32, lineHeight: 1.7 }}>
-                Share your basic details and we’ll guide you through the right packaging solution.
-                Our team will discuss your specific requirements for size, micron, and protection needs.
+                Share your basic details and we&apos;ll guide you through the right packaging
+                solution. Our team will discuss your specific requirements for size, micron, and
+                protection needs.
               </p>
+            </Reveal>
+
+            <Reveal delay={0.05}>
+              <div className="direct-contact">
+                <h3>Prefer to contact us directly?</h3>
+                <div className="direct-contact-list">
+                  <a href={whatsappLink("Hello Amtreol Enterprise, I want to discuss an industrial packaging requirement.")} target="_blank" rel="noopener noreferrer" className="direct-contact-item">
+                    <span className="direct-contact-icon">💬</span>
+                    <span>
+                      <strong>WhatsApp</strong>
+                      <small>{CONTACT.whatsappDisplay}</small>
+                    </span>
+                  </a>
+                  <a href={telLink()} className="direct-contact-item">
+                    <span className="direct-contact-icon">📞</span>
+                    <span>
+                      <strong>Call Us</strong>
+                      <small>{CONTACT.phoneDisplay}</small>
+                    </span>
+                  </a>
+                  <a href={mailLink("Packaging Inquiry", "Hello Amtreol Enterprise,\n\nI want to discuss a packaging requirement.\n\nName:\nMobile:\nProduct Required:\n")} className="direct-contact-item">
+                    <span className="direct-contact-icon">✉️</span>
+                    <span>
+                      <strong>Email</strong>
+                      <small>{CONTACT.email}</small>
+                    </span>
+                  </a>
+                  <div className="direct-contact-item">
+                    <span className="direct-contact-icon">📍</span>
+                    <span>
+                      <strong>Location</strong>
+                      <small>{CONTACT.address}</small>
+                    </span>
+                  </div>
+                  <div className="direct-contact-item">
+                    <span className="direct-contact-icon">🕘</span>
+                    <span>
+                      <strong>Working Hours</strong>
+                      <small>{CONTACT.hours}</small>
+                    </span>
+                  </div>
+                </div>
+                <div className="iso-badge-inline">
+                  <span className="iso-badge-mark">ISO</span>
+                  <span>
+                    <strong>ISO 9001:2015 Certified</strong>
+                    <small>Quality Management System — {COMPANY.iso.scope}</small>
+                  </span>
+                </div>
+              </div>
             </Reveal>
           </div>
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CONTACT, COMPANY, whatsappLink, telLink, mailLink } from "@/lib/site";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -14,9 +15,14 @@ export function Footer() {
             Beyond Bags.<br />Engineered Industrial Protection.
           </p>
           <p className="footer-description">
-            Custom liner bags, gusset liners, stretch films, shrink films, liner tubes
-            and industrial films engineered around your material, process and industry.
+            {COMPANY.iso.standard} certified manufacturer of custom liner bags, gusset liners,
+            stretch films, shrink films, liner tubes and industrial films — engineered around
+            your material, process and industry.
           </p>
+          <div className="footer-iso">
+            <span className="footer-iso-mark">ISO</span>
+            <span>{COMPANY.iso.standard}</span>
+          </div>
         </div>
 
         <div className="footer-col">
@@ -42,12 +48,19 @@ export function Footer() {
         </div>
 
         <div className="footer-col">
-          <h4 className="footer-heading">Production Notes</h4>
-          <ul className="footer-notes">
-            <li>Minimum: 50 kg each size</li>
-            <li>Custom micron & size</li>
-            <li>Color options available</li>
-            <li>Original COA dispatch-wise</li>
+          <h4 className="footer-heading">Contact</h4>
+          <ul className="footer-links">
+            <li>
+              <a href={telLink()}>{CONTACT.phoneDisplay}</a>
+            </li>
+            <li>
+              <a href={mailLink("Website Inquiry", "Hello Amtreol Enterprise,\n\nI want to discuss a packaging requirement.")}>{CONTACT.email}</a>
+            </li>
+            <li>
+              <a href={whatsappLink("Hello Amtreol Enterprise, I want to discuss a packaging requirement.")} target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+            </li>
+            <li className="footer-note">{CONTACT.address}</li>
+            <li className="footer-note">{CONTACT.hours}</li>
           </ul>
         </div>
       </div>
@@ -55,12 +68,13 @@ export function Footer() {
       <div className="footer-bottom">
         <div className="footer-divider" />
         <div className="footer-copyright">
-          <span>© {currentYear} Amtreol Enterprise.</span>
+          <span>© {currentYear} {COMPANY.name}.</span>
           <span className="copyright-separator">•</span>
           <span>All rights reserved.</span>
+          <span className="copyright-separator">•</span>
+          <span>{COMPANY.iso.standard} Certified</span>
         </div>
       </div>
     </footer>
   );
 }
-

@@ -1,6 +1,7 @@
 "use client";
 
 import { Reveal } from "./Reveal";
+import { MotionReveal } from "@/lib/motion/MotionReveal";
 
 export function CompanyOverview() {
   return (
@@ -53,7 +54,7 @@ export function CompanyOverview() {
 
       {/* 3D industrial arrangement would go here — for now, a visual placeholder */}
       <div className="overview-visual">
-        <Reveal delay={0.1}>
+        <MotionReveal variant="scale-soft" delay={0.1}>
           <div className="visual-placeholder">
             {/* This will be a 3D canvas with:
                 - raw material sack
@@ -64,7 +65,7 @@ export function CompanyOverview() {
             */}
             <div className="placeholder-text">3D Industrial Arrangement</div>
           </div>
-        </Reveal>
+        </MotionReveal>
       </div>
     </section>
   );

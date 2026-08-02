@@ -6,21 +6,11 @@ import { Loader } from "@/components/Loader";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { TechnicalJourneyNavigator } from "@/components/TechnicalJourneyNavigator";
 import { PremiumStickyCTA } from "@/components/PremiumStickyCTA";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { RouteTransitionProvider } from "@/lib/motion/RouteTransition";
+import { defaultMetadata, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Amtreol Enterprise | Beyond Bags. Engineered Industrial Protection.",
-  description:
-    "Premium industrial packaging manufacturer — custom liner bags, gusset liner bags, stretch film, shrink film, liner tube and custom industrial films. Custom production from 50 kg each size.",
-  keywords: [
-    "liner bags",
-    "gusset liner bags",
-    "stretch film",
-    "shrink film",
-    "liner tube",
-    "industrial packaging",
-    "Amtreol Enterprise"
-  ]
-};
+export const metadata: Metadata = defaultMetadata;
 
 export default function RootLayout({
   children
@@ -28,13 +18,27 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        {/* Font CDN warm-up — reduces render-blocking font latency (React 19
+            hoists these into <head>). Fonts themselves still load via the
+            @import in globals.css. */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
         <SmoothScroll />
         <TechnicalJourneyNavigator />
         <Loader />
         <Nav />
-        {children}
+        <RouteTransitionProvider>{children}</RouteTransitionProvider>
         <Footer />
         <PremiumStickyCTA />
+        <WhatsAppFloat />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd()) }}
+        />
       </body>
     </html>
   );
