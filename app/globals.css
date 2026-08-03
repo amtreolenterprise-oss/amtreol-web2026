@@ -2800,6 +2800,27 @@ body.hero-ready:not(.loader-visible) .site-header-inner {
   justify-content: center;
 }
 
+/* Stage 4 — MotionRevealGroup transparency for grid/flex lists.
+   The wrapper divs become the grid/flex items; cards/panels inside
+   stretch to fill them so heights and alignment stay identical. */
+.certifications-grid > div,
+.docs-grid > div,
+.dashboard-grid > div,
+.overview-stats > div {
+  height: 100%;
+}
+.certifications-grid > div > .certification-card,
+.docs-grid > div > .document-panel,
+.dashboard-grid > div > .dashboard-check-card {
+  height: 100%;
+}
+.guide-options > div,
+.industry-list > div,
+.product-list > div,
+.product-navigation-system > div {
+  width: 100%;
+}
+
 .trust-badge {
   position: relative;
   display: flex;

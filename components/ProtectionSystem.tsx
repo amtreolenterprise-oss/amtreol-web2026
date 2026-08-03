@@ -2,7 +2,8 @@
 
 import { useRef, useEffect } from "react";
 import { motion, useScroll, useTransform, useSpring, type MotionValue } from "framer-motion";
-import { Reveal } from "./Reveal";
+import { SectionIntro } from "@/lib/motion/choreography";
+import { MotionReveal } from "@/lib/motion/MotionReveal";
 import { PROTECTION_SYSTEM } from "@/lib/site";
 
 /** Single orbit panel - own scroll-driven opacity transform */
@@ -67,15 +68,11 @@ export function ProtectionSystem() {
 
   return (
     <section ref={containerRef} className="section">
-      <Reveal>
-        <div className="section-header-center">
-          <div className="eyebrow">Protection System Orbit</div>
-          <h2>Engineered Quality Documentation System</h2>
-          <p style={{ maxWidth: 720, margin: "16px auto 0" }}>
-            Six precision-engineered quality controls orbit your material — each verified, documented, and certified to ensure consistent protection from production to dispatch.
-          </p>
-        </div>
-      </Reveal>
+      <SectionIntro
+        eyebrow="Protection System Orbit"
+        title="Engineered Quality Documentation System"
+        copy="Six precision-engineered quality controls orbit your material — each verified, documented, and certified to ensure consistent protection from production to dispatch."
+      />
 
       <div className="protection-orbit-container">
         {/* Central material core */}
@@ -101,11 +98,11 @@ export function ProtectionSystem() {
         ))}
       </div>
 
-      <Reveal delay={0.2}>
+      <MotionReveal delay={0.15} variant="fade">
         <div className="orbit-footer">
           Every control is precision-verified. Every measurement is documented. Every dispatch includes comprehensive certification for your quality assurance requirements.
         </div>
-      </Reveal>
+      </MotionReveal>
     </section>
   );
 }

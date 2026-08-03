@@ -2,9 +2,11 @@
 
 import { Canvas } from "@react-three/fiber";
 import { Suspense, useMemo, type ReactNode } from "react";
+import { useRenderMode } from "@/components/3d/render-mode";
 
 const DESKTOP_DPR: [number, number] = [1, 1.8];
 const MOBILE_DPR: [number, number] = [1, 1.3];
+const WEAK_DPR: [number, number] = [1, 1.15];
 
 export function SceneCanvas({
   children,
@@ -17,14 +19,13 @@ export function SceneCanvas({
   fov?: number;
   frameloop?: "always" | "never";
 }) {
-  // Capped DPR with a lower ceiling on small screens — GPU fill-rate is the
-  // biggest mobile cost and this is decided once (scenes are client-only).
+  // Capped DPR with a lower ceiling on small screens and weak devices —
+  // GPU fill-rate is the biggest mobile cost and this is decided once.
+  const { weak, mobile } = useRenderMode();
+
   const dpr = useMemo(
-    () =>
-      typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches
-        ? MOBILE_DPR
-        : DESKTOP_DPR,
-    []
+    () => (weak ? WEAK_DPR : mobile ? MOBILE_DPR : DESKTOP_DPR),
+    [weak, mobile]
   );
 
   return (

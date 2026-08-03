@@ -78,6 +78,7 @@ export function HomeTransition() {
 
     /* Non-reduced: app content starts hidden and reveals through the film. */
     gsap.set(".app-reveal", { autoAlpha: 0 });
+    gsap.set(".application-list li", { autoAlpha: 0 });
 
     const mm = gsap.matchMedia();
 
@@ -128,6 +129,12 @@ export function HomeTransition() {
           { autoAlpha: 0, y: 26 },
           { autoAlpha: 1, y: 0, stagger: 0.06, duration: 0.3, ease: "power2.out" },
           0.5
+        )
+        .fromTo(
+          ".application-list li",
+          { autoAlpha: 0, y: 12 },
+          { autoAlpha: 1, y: 0, stagger: 0.05, duration: 0.28, ease: "power2.out" },
+          0.78
         );
 
       return () => {
@@ -162,6 +169,12 @@ export function HomeTransition() {
           { autoAlpha: 0, y: 18 },
           { autoAlpha: 1, y: 0, stagger: 0.05, duration: 0.25, ease: "power2.out" },
           0.5
+        )
+        .fromTo(
+          ".application-list li",
+          { autoAlpha: 0, y: 10 },
+          { autoAlpha: 1, y: 0, stagger: 0.04, duration: 0.24, ease: "power2.out" },
+          0.78
         );
 
       return () => {

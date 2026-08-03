@@ -4,7 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
-import { Reveal } from "@/components/Reveal";
+import { MotionReveal, MotionRevealGroup } from "@/lib/motion/MotionReveal";
+import { DURATIONS, EASINGS, STAGGERS } from "@/lib/motion/tokens";
 import { WhatsAppQuick } from "@/components/QuoteForm";
 import { PRODUCTS } from "@/lib/site";
 
@@ -21,7 +22,7 @@ export function ProductsClient() {
     <main>
       {/* Hero */}
       <section className="section" style={{ paddingTop: 150, paddingBottom: 40 }}>
-        <Reveal>
+        <MotionReveal>
           <div className="eyebrow">OUR PRODUCT SYSTEM</div>
           <h1 style={{ fontSize: "clamp(2.4rem, 6vw, 4.6rem)" }}>
             Industrial Packaging Products
@@ -36,14 +37,14 @@ export function ProductsClient() {
             <Link className="button primary" href="#product-selector">Explore Product Range</Link>
             <Link className="button" href="/about-contact#quote">Discuss a Custom Requirement</Link>
           </div>
-        </Reveal>
+        </MotionReveal>
       </section>
 
       {/* Product Selector Section */}
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="product-selector-layout">
           {/* Left: Product List */}
-          <div className="product-list">
+          <MotionRevealGroup className="product-list" stagger={STAGGERS.tight} variant="fade-up" duration={DURATIONS.slow}>
             {PRODUCTS.map((p, i) => (
               <button
                 key={p.id}
@@ -58,7 +59,7 @@ export function ProductsClient() {
                 <i className="product-list-beam" />
               </button>
             ))}
-          </div>
+          </MotionRevealGroup>
 
           {/* Right: 3D Scene + Details */}
           <div className="product-detail-panel">
@@ -68,7 +69,7 @@ export function ProductsClient() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: DURATIONS.normal, ease: EASINGS.standard }}
               >
                 {/* 3D Canvas */}
                 <div className="product-canvas-panel">
@@ -134,7 +135,7 @@ export function ProductsClient() {
 
       {/* Final CTA */}
       <section className="section" style={{ textAlign: "center", background: "var(--bg-2)" }}>
-        <Reveal>
+        <MotionReveal>
           <div style={{ maxWidth: 720, margin: "0 auto" }}>
             <div className="eyebrow" style={{ justifyContent: "center" }}>Next Step</div>
             <h2>Tell us your material. We&apos;ll suggest the perfect solution.</h2>
@@ -146,7 +147,7 @@ export function ProductsClient() {
               Start Your Custom Solution
             </Link>
           </div>
-        </Reveal>
+        </MotionReveal>
       </section>
     </main>
   );

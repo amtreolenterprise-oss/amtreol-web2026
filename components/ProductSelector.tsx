@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
+import { MotionRevealGroup } from "@/lib/motion/MotionReveal";
+import { DURATIONS, EASINGS, STAGGERS } from "@/lib/motion/tokens";
 import { PRODUCTS } from "@/lib/site";
 
 const SelectorScene = dynamic(
@@ -30,7 +32,7 @@ export function ProductSelector() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: DURATIONS.normal, ease: EASINGS.standard }}
           >
             <div className="product-header">
               <span className="product-num">0{index + 1}</span>
@@ -59,7 +61,12 @@ export function ProductSelector() {
       </div>
 
       {/* Compact Navigation System - premium industrial design */}
-      <div className="product-navigation-system">
+      <MotionRevealGroup
+        className="product-navigation-system"
+        stagger={STAGGERS.tight}
+        duration={DURATIONS.slow}
+        variant="fade-up"
+      >
         {PRODUCTS.map((product, i) => (
           <button
             key={product.id}
@@ -75,7 +82,7 @@ export function ProductSelector() {
             <span className="nav-indicator" />
           </button>
         ))}
-      </div>
+      </MotionRevealGroup>
     </div>
   );
 }

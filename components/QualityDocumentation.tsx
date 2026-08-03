@@ -1,25 +1,22 @@
 "use client";
 
-import { Reveal } from "./Reveal";
-import { MotionReveal } from "@/lib/motion/MotionReveal";
+import { SectionIntro } from "@/lib/motion/choreography";
+import { MotionReveal, MotionRevealGroup } from "@/lib/motion/MotionReveal";
+import { DURATIONS, STAGGERS } from "@/lib/motion/tokens";
 
 /** Document-Control Interface - Premium quality documentation system */
 export function QualityDocumentation() {
   return (
     <section className="section">
-      <MotionReveal>
-        <div className="section-header-center">
-          <div className="eyebrow">Document-Control Interface</div>
-          <h2>Precision Quality Documentation System</h2>
-          <p style={{ maxWidth: 720, margin: "16px auto 0" }}>
-            Comprehensive documentation and certification for your quality assurance requirements — each document engineered to provide complete traceability, technical specifications, and regulatory compliance for your industry.
-          </p>
-        </div>
-      </MotionReveal>
+      <SectionIntro
+        eyebrow="Document-Control Interface"
+        title="Precision Quality Documentation System"
+        copy="Comprehensive documentation and certification for your quality assurance requirements — each document engineered to provide complete traceability, technical specifications, and regulatory compliance for your industry."
+      />
 
       <div className="quality-dashboard-full">
         {/* Quality Dashboard - Central control panel */}
-        <div className="dashboard-panel">
+        <MotionRevealGroup className="dashboard-panel" stagger={STAGGERS.tight} variant="mask" duration={DURATIONS.slow}>
           <div className="dashboard-header">
             <h3>Quality Assurance Dashboard</h3>
             <div className="status-indicator">
@@ -77,10 +74,10 @@ export function QualityDocumentation() {
               <p className="check-card-detail">Original COA provided dispatch-wise</p>
             </div>
           </div>
-        </div>
+        </MotionRevealGroup>
 
         {/* Document Cards - Premium documentation system */}
-        <div className="docs-grid">
+        <MotionRevealGroup className="docs-grid" stagger={STAGGERS.standard} variant="mask" duration={DURATIONS.slow}>
           {/* Industry Capability Document */}
           <div className="document-panel">
             <div className="doc-stamp">ICD</div>
@@ -150,16 +147,16 @@ export function QualityDocumentation() {
             </div>
             <div className="doc-tab coa-tab">CERTIFICATE OF ANALYSIS</div>
           </div>
-        </div>
+        </MotionRevealGroup>
       </div>
 
-      <Reveal delay={0.2}>
+      <MotionReveal delay={0.1} variant="fade">
         <div className="docs-note">
           <p>
             <strong>Documentation Policy:</strong> Original Certificate of Analysis provided with every dispatch. Industry Capability and Material Assurance documents available for qualified inquiries after technical discussion — engineered to support your quality assurance and regulatory compliance requirements.
           </p>
         </div>
-      </Reveal>
+      </MotionReveal>
     </section>
   );
 }

@@ -2,9 +2,15 @@
 
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+import { useHydrated, useMotionProfile } from "@/lib/motion/hooks";
 
 /* once: false → animations replay in reverse when scrolling back up,
-   so the whole site feels rhythmic in both directions. */
+   so the whole site feels rhythmic in both directions.
+
+   SSR-safe: before hydration (and under reduced motion) the children are
+   rendered in a plain, fully-visible wrapper so no-JS clients never receive
+   `opacity:0` content. The hidden starting state is applied only after
+   hydration via useLayoutEffect, so there is no flash for JS users. */
 
 export function Reveal({
   children,
@@ -15,6 +21,13 @@ export function Reveal({
   delay?: number;
   y?: number;
 }) {
+  const hydrated = useHydrated();
+  const { reduced } = useMotionProfile();
+
+  if (!hydrated || reduced) {
+    return <div>{children}</div>;
+  }
+
   return (
     <motion.div
       initial={{ opacity: 0, y }}

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { scrollToHash } from "@/lib/scroll";
 
 /** Premium technical journey navigator that highlights the current section during scroll */
 export function TechnicalJourneyNavigator() {
@@ -51,8 +52,7 @@ export function TechnicalJourneyNavigator() {
             type="button"
             className="tjn-stage"
             onClick={() => {
-              const el = document.getElementById(sectionIds[stage.id]);
-              if (el) el.scrollIntoView({ behavior: "smooth" });
+              scrollToHash(sectionIds[stage.id], { immediate: false });
             }}
           >
             {stage.label}

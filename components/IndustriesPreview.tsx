@@ -3,7 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Reveal } from "./Reveal";
+import { SectionIntro } from "@/lib/motion/choreography";
+import { MotionRevealGroup } from "@/lib/motion/MotionReveal";
+import { DURATIONS, EASINGS, STAGGERS } from "@/lib/motion/tokens";
 import { Industries3D } from "./3d/Scenes";
 import { INDUSTRIES } from "@/lib/site";
 
@@ -14,15 +16,11 @@ export function IndustriesPreview() {
 
   return (
     <section className="section">
-      <Reveal>
-        <div className="section-header-center">
-          <div className="eyebrow">Industries Application Scenes</div>
-          <h2>Engineered for Your Industry</h2>
-          <p style={{ maxWidth: 720, margin: "16px auto 0" }}>
-            Discover how our engineered packaging solutions address the specific protection requirements of your industry — from material compatibility to regulatory compliance and application-specific challenges.
-          </p>
-        </div>
-      </Reveal>
+      <SectionIntro
+        eyebrow="Industries Application Scenes"
+        title="Engineered for Your Industry"
+        copy="Discover how our engineered packaging solutions address the specific protection requirements of your industry — from material compatibility to regulatory compliance and application-specific challenges."
+      />
 
       <div className="industry-layout">
         {/* 3D Industry Scene - Premium visualization */}
@@ -35,7 +33,7 @@ export function IndustriesPreview() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: DURATIONS.normal, ease: EASINGS.standard }}
             >
               <div className="industry-scene-header">
                 <div className="industry-scene-num">0{activeIndex + 1}</div>
@@ -50,7 +48,12 @@ export function IndustriesPreview() {
         </div>
 
         {/* Industry Navigation - Premium selector */}
-        <div className="industry-list">
+        <MotionRevealGroup
+          className="industry-list"
+          stagger={STAGGERS.tight}
+          variant="fade-up"
+          duration={DURATIONS.slow}
+        >
           {INDUSTRIES.map((industry, i) => (
             <button
               key={industry.name}
@@ -64,7 +67,7 @@ export function IndustriesPreview() {
               <span className="industry-list-beam" />
             </button>
           ))}
-        </div>
+        </MotionRevealGroup>
       </div>
     </section>
   );

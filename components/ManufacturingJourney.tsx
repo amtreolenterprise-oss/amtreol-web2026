@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Reveal } from "./Reveal";
+import { SectionIntro } from "@/lib/motion/choreography";
+import { MotionReveal } from "@/lib/motion/MotionReveal";
 
 /** Cinematic Process Journey - Premium manufacturing visualization */
 export function ManufacturingJourney() {
@@ -14,15 +15,13 @@ export function ManufacturingJourney() {
 
   return (
     <section ref={containerRef} className="section dark-band">
-      <Reveal>
-        <div className="journey-header">
-          <div className="eyebrow">Cinematic Process Journey</div>
-          <h2>Engineered Protection, Step by Step</h2>
-          <p style={{ maxWidth: 680, margin: "16px auto 0" }}>
-            Witness the precision manufacturing process that transforms raw polymers into engineered protection solutions — each stage designed for quality, consistency, and application-specific performance.
-          </p>
-        </div>
-      </Reveal>
+      <SectionIntro
+        className="journey-header"
+        eyebrow="Cinematic Process Journey"
+        title="Engineered Protection, Step by Step"
+        copy="Witness the precision manufacturing process that transforms raw polymers into engineered protection solutions — each stage designed for quality, consistency, and application-specific performance."
+        maxWidth={680}
+      />
 
       <div className="journey-timeline">
         {/* Stage 1: Raw Materials */}
@@ -136,11 +135,11 @@ export function ManufacturingJourney() {
         </motion.div>
       </div>
 
-      <Reveal delay={0.2}>
+      <MotionReveal delay={0.15} variant="fade">
         <div className="journey-footer">
           Every stage is precision-controlled. Every micron is verified. Every dispatch includes comprehensive documentation and certification for your specific application requirements.
         </div>
-      </Reveal>
+      </MotionReveal>
     </section>
   );
 }

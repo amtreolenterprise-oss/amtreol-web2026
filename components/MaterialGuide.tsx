@@ -3,7 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Reveal } from "./Reveal";
+import { SectionIntro } from "@/lib/motion/choreography";
+import { MotionRevealGroup } from "@/lib/motion/MotionReveal";
+import { DURATIONS, EASINGS, STAGGERS } from "@/lib/motion/tokens";
 
 const MATERIAL_TYPES = [
   {
@@ -70,19 +72,16 @@ export function MaterialGuide() {
 
   return (
     <section className="section">
-      <Reveal>
-        <div className="section-header-center">
-          <div className="eyebrow">Application Guidance System</div>
-          <h2>Engineered Protection for Your Application</h2>
-          <p style={{ maxWidth: 640, margin: "16px auto 0" }}>
-            Select your material type to discover the optimal packaging solution — engineered for your specific protection requirements, environmental conditions, and industry standards.
-          </p>
-        </div>
-      </Reveal>
+      <SectionIntro
+        eyebrow="Application Guidance System"
+        title="Engineered Protection for Your Application"
+        copy="Select your material type to discover the optimal packaging solution — engineered for your specific protection requirements, environmental conditions, and industry standards."
+        maxWidth={640}
+      />
 
       <div className="guide-grid">
         {/* Premium material type selector */}
-        <div className="guide-options">
+        <MotionRevealGroup className="guide-options" stagger={STAGGERS.tight} variant="fade-right" duration={DURATIONS.slow}>
           {MATERIAL_TYPES.map((material, i) => (
             <button
               key={material.id}
@@ -94,7 +93,7 @@ export function MaterialGuide() {
               <span className="guide-beam" />
             </button>
           ))}
-        </div>
+        </MotionRevealGroup>
 
         {/* Premium answer panel with application context */}
         <AnimatePresence mode="wait">
@@ -104,7 +103,7 @@ export function MaterialGuide() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: DURATIONS.normal, ease: EASINGS.standard }}
           >
             <div className="guide-answer-question">
               {current.question}

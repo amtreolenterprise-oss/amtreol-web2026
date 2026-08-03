@@ -1,13 +1,13 @@
 "use client";
 
-import { Reveal } from "./Reveal";
-import { MotionReveal } from "@/lib/motion/MotionReveal";
+import { MotionReveal, MotionRevealGroup } from "@/lib/motion/MotionReveal";
+import { STAGGERS } from "@/lib/motion/tokens";
 
 export function CompanyOverview() {
   return (
     <section className="section company-overview">
       <div className="overview-content">
-        <Reveal>
+        <MotionReveal>
           <div className="overview-text">
             <div className="eyebrow">Company Overview</div>
             <h2>Amtreol doesn’t just make packaging.<br />Amtreol engineers protection.</h2>
@@ -21,35 +21,27 @@ export function CompanyOverview() {
               who understand industrial materials need industrial thinking.
             </p>
           </div>
-        </Reveal>
+        </MotionReveal>
 
         {/* Stats: kept minimal, integrated into layout */}
-        <div className="overview-stats">
-          <Reveal delay={0.1}>
-            <div className="stat-block">
-              <div className="stat-value">50 kg</div>
-              <div className="stat-label">Custom minimum per size</div>
-            </div>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <div className="stat-block">
-              <div className="stat-value">6</div>
-              <div className="stat-label">Product lines</div>
-            </div>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <div className="stat-block">
-              <div className="stat-value">10+</div>
-              <div className="stat-label">Industries served</div>
-            </div>
-          </Reveal>
-          <Reveal delay={0.25}>
-            <div className="stat-block">
-              <div className="stat-value">COA</div>
-              <div className="stat-label">Dispatch-wise available</div>
-            </div>
-          </Reveal>
-        </div>
+        <MotionRevealGroup className="overview-stats" stagger={STAGGERS.tight}>
+          <div className="stat-block">
+            <div className="stat-value">50 kg</div>
+            <div className="stat-label">Custom minimum per size</div>
+          </div>
+          <div className="stat-block">
+            <div className="stat-value">6</div>
+            <div className="stat-label">Product lines</div>
+          </div>
+          <div className="stat-block">
+            <div className="stat-value">10+</div>
+            <div className="stat-label">Industries served</div>
+          </div>
+          <div className="stat-block">
+            <div className="stat-value">COA</div>
+            <div className="stat-label">Dispatch-wise available</div>
+          </div>
+        </MotionRevealGroup>
       </div>
 
       {/* 3D industrial arrangement would go here — for now, a visual placeholder */}
