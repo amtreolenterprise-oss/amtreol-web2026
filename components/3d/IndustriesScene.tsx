@@ -190,9 +190,9 @@ function IndustryUniverse() {
   );
 }
 
-export function IndustriesScene() {
+export function IndustriesScene({ frameloop = "always" }: { frameloop?: "always" | "never" }) {
   return (
-    <SceneCanvas camera={[0, 1.4, 7.8]} fov={46}>
+    <SceneCanvas camera={[0, 1.4, 7.8]} fov={46} frameloop={frameloop}>
       <IndustryUniverse />
       <LocalEnvironment />
       <fog attach="fog" args={["#f5f7f8", 10, 20]} />

@@ -2532,6 +2532,43 @@ body.hero-ready:not(.loader-visible) .site-header-inner {
   margin: 0 auto;
 }
 
+/* Document-layer concept: the document cards sit on top of a fanned stack of
+   sheets (decorative, aria-hidden, pointer-events none). The cards reveal
+   with a mask wipe — like pulling a document from a controlled stack. */
+.docs-stack-wrap {
+  position: relative;
+  margin-top: var(--s-5);
+}
+
+.docs-stack-sheet {
+  position: absolute;
+  border-radius: 28px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.7), rgba(231, 236, 239, 0.5));
+  border: 1px solid rgba(31, 37, 43, 0.07);
+  box-shadow: 0 12px 34px rgba(31, 37, 43, 0.06);
+  pointer-events: none;
+}
+
+.docs-stack-sheet-a {
+  right: 26px;
+  top: -14px;
+  width: 40%;
+  height: 62%;
+  transform: rotate(2.2deg);
+}
+
+.docs-stack-sheet-b {
+  right: 2px;
+  top: -4px;
+  width: 33%;
+  height: 48%;
+  transform: rotate(-1.6deg);
+}
+
+.docs-stack-wrap .docs-grid {
+  position: relative;
+}
+
 /* Quality Dashboard */
 .quality-dashboard {
   grid-column: span 1;
@@ -3015,6 +3052,24 @@ body.hero-ready:not(.loader-visible) .site-header-inner {
   margin-bottom: var(--s-6);
 }
 
+/* Final CTA conversion hierarchy: the primary action is the dominant
+   element and reveals first (DOM order inside MotionRevealGroup), with the
+   secondary action and quote form following after. Entrance stops once the
+   sequence completes — no loader-like perpetual motion. */
+.final-cta .cta-buttons .button.primary {
+  height: 62px;
+  padding: 0 var(--s-5);
+  font-size: 16px;
+  box-shadow: 0 10px 30px var(--accent-glow);
+}
+
+.final-cta .cta-buttons .button.primary:hover {
+  box-shadow:
+    0 14px 40px var(--accent-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 0 24px rgba(114, 83, 168, 0.5);
+}
+
 .quote-form {
   margin-top: var(--s-6);
   padding: var(--s-6);
@@ -3339,6 +3394,27 @@ body.hero-ready:not(.loader-visible) .site-header-inner {
   gap: 8px;
 }
 
+/* Precision measurement rail — decorative engineering rule above the
+   selector. Pure line-art (stroke/opacity only), aria-hidden, reveals via
+   mask on entrance. */
+.guide-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.guide-measure {
+  color: var(--muted);
+  opacity: 0.85;
+  margin-bottom: 4px;
+}
+
+.guide-measure-svg {
+  display: block;
+  width: 100%;
+  height: 30px;
+}
+
 .guide-option {
   position: relative;
   overflow: hidden;
@@ -3451,6 +3527,14 @@ body.hero-ready:not(.loader-visible) .site-header-inner {
   font-weight: 700;
   color: var(--accent);
   font-size: 16px;
+}
+
+.guide-note {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  border-left: 2px solid var(--line-strong);
+  padding-left: 12px;
 }
 
 @media (max-width: 768px) {

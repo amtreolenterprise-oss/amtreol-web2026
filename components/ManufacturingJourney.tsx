@@ -18,8 +18,8 @@ export function ManufacturingJourney() {
       <SectionIntro
         className="journey-header"
         eyebrow="Cinematic Process Journey"
-        title="Engineered Protection, Step by Step"
-        copy="Witness the precision manufacturing process that transforms raw polymers into engineered protection solutions — each stage designed for quality, consistency, and application-specific performance."
+        title="From Raw Material to Final Protection"
+        copy="Raw polymer becomes film, conversion, product and finally the protection your material needs — each stage controlled for consistency and application-specific performance."
         maxWidth={680}
       />
 
@@ -137,7 +137,10 @@ export function ManufacturingJourney() {
 
       <MotionReveal delay={0.15} variant="fade">
         <div className="journey-footer">
-          Every stage is precision-controlled. Every micron is verified. Every dispatch includes comprehensive documentation and certification for your specific application requirements.
+          Every stage is precision-controlled. Every micron is verified. Every dispatch
+          carries an original COA with documented quality checks. Equipped to support
+          regular and custom requirements — production suitability and capacity vary by
+          product type, micron, width, size and application.
         </div>
       </MotionReveal>
     </section>

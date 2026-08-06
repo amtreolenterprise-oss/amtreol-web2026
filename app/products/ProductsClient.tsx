@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
 import { MotionReveal, MotionRevealGroup } from "@/lib/motion/MotionReveal";
 import { DURATIONS, EASINGS, STAGGERS } from "@/lib/motion/tokens";
+import { useHydrated } from "@/lib/motion/hooks";
 import { WhatsAppQuick } from "@/components/QuoteForm";
 import { PRODUCTS } from "@/lib/site";
 
@@ -17,6 +18,16 @@ const ProductScene = dynamic(
 export function ProductsClient() {
   const [active, setActive] = useState(0);
   const product = PRODUCTS[active];
+  const hydrated = useHydrated();
+
+  // Deep-link support: `/products#liner-bags` selects that product so the
+  // hash navigation from the homepage product stage lands on the right line.
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    if (!hash) return;
+    const idx = PRODUCTS.findIndex((p) => p.id === hash);
+    if (idx >= 0) setActive(idx);
+  }, []);
 
   return (
     <main>
@@ -41,13 +52,14 @@ export function ProductsClient() {
       </section>
 
       {/* Product Selector Section */}
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section" id="product-selector" style={{ paddingTop: 0 }}>
         <div className="product-selector-layout">
           {/* Left: Product List */}
           <MotionRevealGroup className="product-list" stagger={STAGGERS.tight} variant="fade-up" duration={DURATIONS.slow}>
             {PRODUCTS.map((p, i) => (
               <button
                 key={p.id}
+                id={p.id}
                 className={`product-list-item${i === active ? " active" : ""}`}
                 onClick={() => setActive(i)}
               >
@@ -66,7 +78,7 @@ export function ProductsClient() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={product.id}
-                initial={{ opacity: 0, y: 24 }}
+                initial={hydrated ? { opacity: 0, y: 24 } : false}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: DURATIONS.normal, ease: EASINGS.standard }}

@@ -22,22 +22,27 @@ const filmMat = (color: string, opacity = 0.9) => (
 );
 
 /* ------------------------------------------------------------------ */
-/* Liner Bags — film roll forms a bag, bag breathes open, drum below   */
+/* Liner Bags — film forms a bag that dimensionally unfolds from a flat
+   lay-flat sheet into place, then settles into a calm idle sway. No
+   continuous plastic "breathing". */
 /* ------------------------------------------------------------------ */
 function LinerBagsAnim() {
   const bag = useRef<THREE.Group>(null);
   const roll = useRef<THREE.Group>(null);
+  const start = useRef<number | null>(null);
 
   useFrame(({ clock }) => {
     const t = clock.elapsedTime;
-    // bag "opens" once per cycle: scale pulse on width/depth
-    const cycle = (Math.sin(t * 0.6) + 1) / 2; // 0..1
+    if (start.current === null) start.current = t;
+    const elapsed = t - start.current;
+    const intro = Math.min(elapsed / 1.8, 1);
+    const ease = 1 - Math.pow(1 - intro, 3);
     if (bag.current) {
-      bag.current.scale.set(1 + cycle * 0.12, 1, 1 + cycle * 0.35);
-      bag.current.position.y = 0.15 + cycle * 0.1;
-      bag.current.rotation.y = t * 0.25;
+      bag.current.scale.set(1, 0.08 + 0.92 * ease, 1);
+      bag.current.position.y = 0.1 + (1 - ease) * -0.5;
+      bag.current.rotation.y = Math.sin(elapsed * 0.22) * 0.12;
     }
-    if (roll.current) roll.current.rotation.x = t * 1.2;
+    if (roll.current) roll.current.rotation.x = t * 0.5;
   });
 
   return (
@@ -46,8 +51,9 @@ function LinerBagsAnim() {
       <group ref={roll} position={[-2.2, 1.6, -1]}>
         <FilmRoll color="#9fd8e8" length={1.4} radius={0.36} />
       </group>
-      {/* the liner bag */}
-      <group ref={bag}>
+      {/* the liner bag — rests fully open at rest (static frame for
+          frameloop="never" shows the complete bag, not a flat sheet) */}
+      <group ref={bag} scale={[1, 1, 1]} position={[0, 0.1, 0]}>
         <LinerBag w={1.4} h={2} d={0.5} />
       </group>
       {/* industrial drum the bag fits into */}
@@ -364,10 +370,16 @@ const scenes = PRODUCT_ANIMS;
 
 export type ProductSceneKey = keyof typeof scenes;
 
-export function ProductScene({ id }: { id: ProductSceneKey }) {
+export function ProductScene({
+  id,
+  frameloop = "always"
+}: {
+  id: ProductSceneKey;
+  frameloop?: "always" | "never";
+}) {
   const Anim = scenes[id];
   return (
-    <SceneCanvas camera={[0, 0.5, 6.5]} fov={44}>
+    <SceneCanvas camera={[0, 0.5, 6.5]} fov={44} frameloop={frameloop}>
       <Float speed={1.2} rotationIntensity={0.08} floatIntensity={0.25}>
         <Anim />
       </Float>

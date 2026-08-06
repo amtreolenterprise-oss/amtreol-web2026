@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type RenderMode = {
   /** Conservative weak-device signal: few cores, low memory, reduced data,
@@ -44,4 +44,35 @@ export function useRenderMode(): RenderMode {
   }, []);
 
   return mode;
+}
+
+/**
+ * Shared WebGL frameloop decision. Returns `"never"` while the canvas is
+ * off-screen, the tab is hidden, the optional `paused` flag is set, or the
+ * user prefers reduced motion — otherwise `"always"`. Attach `wrapRef` to a
+ * wrapper div around the Canvas so off-screen scenes stop rendering entirely
+ * (one shared rule for every canvas, no duplicated observer logic).
+ */
+export function useSceneFrameloop(paused = false): "always" | "never" {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [inactive, setInactive] = useState(false);
+  const { reduced } = useRenderMode();
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => setInactive(!entries[0].isIntersecting),
+      { threshold: 0 }
+    );
+    io.observe(el);
+    const onVisibility = () => setInactive(document.visibilityState !== "visible");
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, []);
+
+  return paused || inactive || reduced ? "never" : "always";
 }

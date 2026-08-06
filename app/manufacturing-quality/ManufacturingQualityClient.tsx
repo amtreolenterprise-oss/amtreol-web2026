@@ -28,7 +28,7 @@ export function ManufacturingQualityClient() {
       </section>
 
       {/* Process Flow */}
-      <section className="section" style={{ background: "var(--bg-2)" }}>
+      <section className="section" id="process-flow" style={{ background: "var(--bg-2)" }}>
         <Reveal>
           <div className="section-header-center">
             <div className="eyebrow">Process Flow</div>
@@ -80,7 +80,7 @@ export function ManufacturingQualityClient() {
       </section>
 
       {/* Quality Documentation */}
-      <section className="section" style={{ background: "var(--bg-2)" }}>
+      <section className="section" id="documentation" style={{ background: "var(--bg-2)" }}>
         <Reveal>
           <div className="section-header-center">
             <div className="eyebrow">Quality Documentation</div>

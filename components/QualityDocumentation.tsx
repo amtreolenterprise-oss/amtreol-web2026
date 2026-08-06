@@ -10,8 +10,8 @@ export function QualityDocumentation() {
     <section className="section">
       <SectionIntro
         eyebrow="Document-Control Interface"
-        title="Precision Quality Documentation System"
-        copy="Comprehensive documentation and certification for your quality assurance requirements — each document engineered to provide complete traceability, technical specifications, and regulatory compliance for your industry."
+        title="Documentation you can trust."
+        copy="Original Certificate of Analysis with every dispatch, plus Material Assurance and Industry Capability documentation for qualified inquiries — traceability and quality checks you can verify."
       />
 
       <div className="quality-dashboard-full">
@@ -76,8 +76,14 @@ export function QualityDocumentation() {
           </div>
         </MotionRevealGroup>
 
-        {/* Document Cards - Premium documentation system */}
-        <MotionRevealGroup className="docs-grid" stagger={STAGGERS.standard} variant="mask" duration={DURATIONS.slow}>
+        {/* Document Cards - Premium documentation system. Document-layer
+            concept: each document card sits above a fanned stack of sheets
+            (decorative, aria-hidden) and is revealed with a mask wipe — like
+            pulling a document from a controlled stack. */}
+        <div className="docs-stack-wrap">
+          <div className="docs-stack-sheet docs-stack-sheet-a" aria-hidden />
+          <div className="docs-stack-sheet docs-stack-sheet-b" aria-hidden />
+          <MotionRevealGroup className="docs-grid" stagger={STAGGERS.standard} variant="mask" duration={DURATIONS.slow}>
           {/* Industry Capability Document */}
           <div className="document-panel">
             <div className="doc-stamp">ICD</div>
@@ -147,7 +153,8 @@ export function QualityDocumentation() {
             </div>
             <div className="doc-tab coa-tab">CERTIFICATE OF ANALYSIS</div>
           </div>
-        </MotionRevealGroup>
+          </MotionRevealGroup>
+        </div>
       </div>
 
       <MotionReveal delay={0.1} variant="fade">

@@ -124,17 +124,43 @@ export function HomeTransition() {
           0.18
         )
         .to(".film-membrane-surface", { backgroundColor: "#e3eaee", duration: 0.4, ease: "none" }, 0.4)
+        /* Controlled editorial sequence — film settles first, then eyebrow,
+           headline in two deliberate lines, copy, options, then the list. */
         .fromTo(
-          ".app-reveal",
+          ".app-eyebrow",
           { autoAlpha: 0, y: 26 },
-          { autoAlpha: 1, y: 0, stagger: 0.06, duration: 0.3, ease: "power2.out" },
+          { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" },
+          0.42
+        )
+        .fromTo(
+          ".app-title-line",
+          { autoAlpha: 0, y: 26 },
+          { autoAlpha: 1, y: 0, stagger: 0.1, duration: 0.34, ease: "power2.out" },
           0.5
+        )
+        .fromTo(
+          ".app-copy",
+          { autoAlpha: 0, y: 18 },
+          { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" },
+          0.66
+        )
+        .fromTo(
+          ".app-optional",
+          { autoAlpha: 0, y: 16 },
+          { autoAlpha: 1, y: 0, duration: 0.28, ease: "power2.out" },
+          0.74
+        )
+        .fromTo(
+          ".app-prompt",
+          { autoAlpha: 0, y: 14 },
+          { autoAlpha: 1, y: 0, duration: 0.26, ease: "power2.out" },
+          0.82
         )
         .fromTo(
           ".application-list li",
           { autoAlpha: 0, y: 12 },
           { autoAlpha: 1, y: 0, stagger: 0.05, duration: 0.28, ease: "power2.out" },
-          0.78
+          0.9
         );
 
       return () => {

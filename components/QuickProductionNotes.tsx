@@ -7,7 +7,7 @@ export function QuickProductionNotes() {
     <section className="section production-notes">
       <MotionReveal>
         <div className="section-header-center">
-          <div className="eyebrow">Quick Production Notes</div>
+          <div className="eyebrow">Customization &amp; Support</div>
           <h2>Fast facts for faster decisions.</h2>
         </div>
       </MotionReveal>

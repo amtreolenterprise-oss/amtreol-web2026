@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MotionConfig } from "framer-motion";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -27,7 +28,9 @@ export default function RootLayout({
         <TechnicalJourneyNavigator />
         <Loader />
         <Nav />
-        <RouteTransitionProvider>{children}</RouteTransitionProvider>
+        <RouteTransitionProvider>
+          <MotionConfig reducedMotion="user">{children}</MotionConfig>
+        </RouteTransitionProvider>
         <Footer />
         <PremiumStickyCTA />
         <WhatsAppFloat />

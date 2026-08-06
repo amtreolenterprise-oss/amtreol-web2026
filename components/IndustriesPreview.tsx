@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { SectionIntro } from "@/lib/motion/choreography";
 import { MotionRevealGroup } from "@/lib/motion/MotionReveal";
 import { DURATIONS, EASINGS, STAGGERS } from "@/lib/motion/tokens";
+import { useHydrated } from "@/lib/motion/hooks";
 import { Industries3D } from "./3d/Scenes";
 import { INDUSTRIES } from "@/lib/site";
 
@@ -13,6 +14,7 @@ import { INDUSTRIES } from "@/lib/site";
 export function IndustriesPreview() {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeIndustry = INDUSTRIES[activeIndex];
+  const hydrated = useHydrated();
 
   return (
     <section className="section">
@@ -30,7 +32,7 @@ export function IndustriesPreview() {
             <motion.div
               key={activeIndustry.name}
               className="industry-scene-info"
-              initial={{ opacity: 0, y: 12 }}
+              initial={hydrated ? { opacity: 0, y: 12 } : false}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: DURATIONS.normal, ease: EASINGS.standard }}

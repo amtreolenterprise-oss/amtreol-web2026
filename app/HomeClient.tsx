@@ -28,15 +28,15 @@ export function HomeClient() {
       <section id="made-for-your-material">
         <MaterialGuide />
       </section>
-      <Certifications />
-      <IndustriesPreview />
       <ManufacturingJourney />
       <section id="protection-system">
         <ProtectionSystem />
       </section>
+      <Certifications />
       <section id="quality-documentation">
         <QualityDocumentation />
       </section>
+      <IndustriesPreview />
       <QuickProductionNotes />
       <FaqSection />
       <TestimonialsSection />

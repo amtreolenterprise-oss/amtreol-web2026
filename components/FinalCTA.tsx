@@ -12,13 +12,13 @@ export function FinalCTA() {
       <div className="cta-container">
         <MotionReveal>
           <div className="eyebrow" style={{ justifyContent: "center" }}>
-            Engineered Packaging Solutions
+            Start a Technical Discussion
           </div>
           <h2>Get a Custom Quote for Your Material</h2>
           <p>
-            Share your application requirements and our team will recommend the right
-            packaging solution — clear pricing, honest lead time, and original COA with
-            every dispatch.
+            Share your product type, size, micron, application or a sample photo to begin a
+            technical discussion. We&apos;ll recommend the right protection — with an
+            original COA on every dispatch.
           </p>
         </MotionReveal>
 
@@ -44,7 +44,7 @@ export function FinalCTA() {
                 marginBottom: 8
               }}
             >
-              Quick Packaging Assessment
+              Request a Sample or Discuss a Requirement
             </h4>
             <p style={{ fontSize: 14, color: "var(--muted)", margin: 0 }}>
               Share basic details — we&apos;ll respond with the right solution, usually within
