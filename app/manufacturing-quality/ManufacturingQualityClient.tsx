@@ -28,7 +28,7 @@ export function ManufacturingQualityClient() {
       </section>
 
       {/* Process Flow */}
-      <section className="section" style={{ background: "var(--bg-2)" }}>
+      <section className="section" id="process-flow" style={{ background: "var(--bg-2)" }}>
         <Reveal>
           <div className="section-header-center">
             <div className="eyebrow">Process Flow</div>
@@ -80,7 +80,7 @@ export function ManufacturingQualityClient() {
       </section>
 
       {/* Quality Documentation */}
-      <section className="section" style={{ background: "var(--bg-2)" }}>
+      <section className="section" id="documentation" style={{ background: "var(--bg-2)" }}>
         <Reveal>
           <div className="section-header-center">
             <div className="eyebrow">Quality Documentation</div>
@@ -103,7 +103,7 @@ export function ManufacturingQualityClient() {
                 </div>
                 <div className="doc-body">
                   <p className="doc-desc">
-                    Complete overview of Amtreol's manufacturing capability,
+                    Complete overview of Amtreol’s manufacturing capability,
                     product lines, and quality standards.
                   </p>
                   <div className="doc-meta">
@@ -188,7 +188,7 @@ export function ManufacturingQualityClient() {
             <div className="eyebrow" style={{ justifyContent: "center" }}>Next Step</div>
             <h2>Ready to protect your material?</h2>
             <p style={{ marginTop: 16, marginBottom: 32, lineHeight: 1.7 }}>
-              Share your packaging requirements and we'll provide the right solution
+              Share your packaging requirements and we’ll provide the right solution
               with complete documentation and quality assurance.
             </p>
             <Link className="button primary" href="/about-contact#quote">

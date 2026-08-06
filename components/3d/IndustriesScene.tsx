@@ -2,10 +2,11 @@
 
 import { useRef } from "react";
 import { useFrame, type ThreeElements } from "@react-three/fiber";
-import { Environment, ContactShadows, Float } from "@react-three/drei";
+import { ContactShadows, Float } from "@react-three/drei";
 import * as THREE from "three";
 import { SceneCanvas } from "./SceneCanvas";
 import { Granules } from "./primitives";
+import { LocalEnvironment } from "./LocalEnvironment";
 
 /* Floating objects that belong to Amtreol's industries:
    chemical drum, pharma capsule, water bottle, grain sack (agriculture),
@@ -189,11 +190,11 @@ function IndustryUniverse() {
   );
 }
 
-export function IndustriesScene() {
+export function IndustriesScene({ frameloop = "always" }: { frameloop?: "always" | "never" }) {
   return (
-    <SceneCanvas camera={[0, 1.4, 7.8]} fov={46}>
+    <SceneCanvas camera={[0, 1.4, 7.8]} fov={46} frameloop={frameloop}>
       <IndustryUniverse />
-      <Environment preset="city" />
+      <LocalEnvironment />
       <fog attach="fog" args={["#f5f7f8", 10, 20]} />
     </SceneCanvas>
   );

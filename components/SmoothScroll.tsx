@@ -4,13 +4,22 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { registerLenis } from "@/lib/scroll";
 
 /** Ultra-smooth inertial scrolling (Lenis) synced with GSAP ScrollTrigger.
     Runs on GSAP's ticker so scroll, pin and reveal animations share one
-    high-frequency clock — buttery in both directions. */
+    high-frequency clock — buttery in both directions. The instance is
+    registered with lib/scroll so the route-transition system can drive
+    scroll restoration through one owner. Reduced motion uses native
+    browser scrolling instead. */
 export function SmoothScroll() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      registerLenis(null);
+      return () => registerLenis(null);
+    }
 
     const lenis = new Lenis({
       duration: 1.15,
@@ -19,6 +28,7 @@ export function SmoothScroll() {
       wheelMultiplier: 1,
       touchMultiplier: 1.6
     });
+    registerLenis(lenis);
 
     lenis.on("scroll", ScrollTrigger.update);
 
@@ -29,6 +39,7 @@ export function SmoothScroll() {
     return () => {
       gsap.ticker.remove(tick);
       lenis.destroy();
+      registerLenis(null);
     };
   }, []);
 

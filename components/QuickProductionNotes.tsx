@@ -1,67 +1,53 @@
 "use client";
 
-import { Reveal } from "./Reveal";
+import { MotionReveal, MotionRevealGroup } from "@/lib/motion/MotionReveal";
 
 export function QuickProductionNotes() {
   return (
     <section className="section production-notes">
-      <Reveal>
+      <MotionReveal>
         <div className="section-header-center">
-          <div className="eyebrow">Quick Production Notes</div>
+          <div className="eyebrow">Customization &amp; Support</div>
           <h2>Fast facts for faster decisions.</h2>
         </div>
-      </Reveal>
+      </MotionReveal>
 
-      <div className="badges-container">
-        <Reveal delay={0.05}>
-          <div className="trust-badge highlight">
-            <span className="badge-dot active" />
-            50 kg each size
-          </div>
-        </Reveal>
+      <MotionRevealGroup className="badges-container">
+        <div className="trust-badge highlight">
+          <span className="badge-dot active" />
+          50 kg each size
+        </div>
 
-        <Reveal delay={0.1}>
-          <div className="trust-badge">
-            <span className="badge-dot" />
-            Custom micron
-          </div>
-        </Reveal>
+        <div className="trust-badge">
+          <span className="badge-dot" />
+          Custom micron
+        </div>
 
-        <Reveal delay={0.15}>
-          <div className="trust-badge">
-            <span className="badge-dot" />
-            Custom size
-          </div>
-        </Reveal>
+        <div className="trust-badge">
+          <span className="badge-dot" />
+          Custom size
+        </div>
 
-        <Reveal delay={0.2}>
-          <div className="trust-badge">
-            <span className="badge-dot" />
-            Color options
-          </div>
-        </Reveal>
+        <div className="trust-badge">
+          <span className="badge-dot" />
+          Color options
+        </div>
 
-        <Reveal delay={0.25}>
-          <div className="trust-badge">
-            <span className="badge-dot" />
-            Sample photo accepted
-          </div>
-        </Reveal>
+        <div className="trust-badge">
+          <span className="badge-dot" />
+          Sample photo accepted
+        </div>
 
-        <Reveal delay={0.3}>
-          <div className="trust-badge">
-            <span className="badge-dot" />
-            COA support
-          </div>
-        </Reveal>
+        <div className="trust-badge">
+          <span className="badge-dot" />
+          COA support
+        </div>
 
-        <Reveal delay={0.35}>
-          <div className="trust-badge">
-            <span className="badge-dot" />
-            Technical discussion
-          </div>
-        </Reveal>
-      </div>
+        <div className="trust-badge">
+          <span className="badge-dot" />
+          Technical discussion
+        </div>
+      </MotionRevealGroup>
     </section>
   );
 }

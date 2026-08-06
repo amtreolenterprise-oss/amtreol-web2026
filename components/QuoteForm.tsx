@@ -3,21 +3,41 @@
 import { useState } from "react";
 import { PRODUCTS, whatsappLink, CONTACT } from "@/lib/site";
 
-/** Premium inquiry form — required: Name, Mobile, Product; optional: Size, Micron, Quantity, Industry, Message, Upload */
-export function QuoteForm() {
-  const [form, setForm] = useState({
-    name: "",
-    mobile: "",
-    product: PRODUCTS[0].name,
-    size: "",
-    micron: "",
-    quantity: "",
-    industry: "",
-    message: "",
-    samplePhoto: false
-  });
+type FormState = {
+  name: string;
+  mobile: string;
+  email: string;
+  product: string;
+  size: string;
+  micron: string;
+  quantity: string;
+  industry: string;
+  message: string;
+  samplePhoto: boolean;
+};
 
-  const message =
+type Status = "idle" | "submitting" | "success" | "error";
+
+const INITIAL_FORM: FormState = {
+  name: "",
+  mobile: "",
+  email: "",
+  product: PRODUCTS[0].name,
+  size: "",
+  micron: "",
+  quantity: "",
+  industry: "",
+  message: "",
+  samplePhoto: false
+};
+
+/** Premium inquiry form — saves to the backend database and opens WhatsApp for direct contact. */
+export function QuoteForm({ source = "website" }: { source?: string }) {
+  const [form, setForm] = useState<FormState>(INITIAL_FORM);
+  const [status, setStatus] = useState<Status>("idle");
+  const [error, setError] = useState("");
+
+  const whatsappMessage =
     `Premium Packaging Inquiry from Amtreol Enterprise:%0A` +
     `Name: ${form.name}%0A` +
     `Mobile: ${form.mobile}%0A` +
@@ -29,21 +49,66 @@ export function QuoteForm() {
     `${form.message ? `Message: ${form.message}%0A` : ''}` +
     `Let's discuss the right protection solution for my material.`;
 
-  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
-    setForm((f) => ({ ...f, [k]: e.target.value }));
+  const set = (k: keyof FormState) => (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+  ) => setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  const onSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus("submitting");
+    setError("");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, source })
+      });
+
+      const data = await res.json().catch(() => null);
+
+      if (!res.ok) {
+        setError(data?.error || "Something went wrong. Please try again.");
+        setStatus("error");
+        return;
+      }
+
+      setStatus("success");
+
+      // Direct contact: open WhatsApp with the prefilled inquiry
+      window.open(
+        `https://wa.me/${CONTACT.whatsapp}?text=${whatsappMessage.replaceAll("%0A", encodeURIComponent("\n"))}`,
+        "_blank"
+      );
+    } catch {
+      setError("Network error. Please try again or WhatsApp us directly.");
+      setStatus("error");
+    }
+  };
+
+  if (status === "success") {
+    return (
+      <div className="form-success">
+        <div className="form-success-icon" aria-hidden="true">✓</div>
+        <h3>Thank you, {form.name.split(" ")[0]}!</h3>
+        <p>
+          Your inquiry has been received. Our team will respond to you shortly — usually within
+          24 hours. For an even faster response, continue the conversation on WhatsApp.
+        </p>
+        <a
+          className="button whatsapp"
+          target="_blank"
+          rel="noopener noreferrer"
+          href={whatsappLink(`Hello Amtreol, I just sent an inquiry (${form.product}). Please confirm.`)}
+        >
+          Continue on WhatsApp
+        </a>
+      </div>
+    );
+  }
 
   return (
-    <form
-      className="grid"
-      style={{ gap: 18 }}
-      onSubmit={(e) => {
-        e.preventDefault();
-        window.open(
-          `https://wa.me/${CONTACT.whatsapp}?text=${message.replaceAll("%0A", encodeURIComponent("\n"))}`,
-          "_blank"
-        );
-      }}
-    >
+    <form className="grid" style={{ gap: 18 }} onSubmit={onSubmit}>
       <div className="field">
         <label htmlFor="q-name">Your Name *</label>
         <input id="q-name" required value={form.name} onChange={set("name")} placeholder="Full name" />
@@ -52,6 +117,11 @@ export function QuoteForm() {
       <div className="field">
         <label htmlFor="q-mobile">Mobile Number *</label>
         <input id="q-mobile" required type="tel" value={form.mobile} onChange={set("mobile")} placeholder="Mobile number" />
+      </div>
+
+      <div className="field">
+        <label htmlFor="q-email">Email (optional)</label>
+        <input id="q-email" type="email" value={form.email} onChange={set("email")} placeholder="Email address" />
       </div>
 
       <div className="field">
@@ -96,19 +166,23 @@ export function QuoteForm() {
         />
       </div>
 
-      <div className="field" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+      <div className="field" style={{ display: "flex", alignItems: "center", gap: 8 }}>
         <input
           type="checkbox"
           id="q-sample"
           checked={form.samplePhoto}
-          onChange={(e) => setForm(f => ({ ...f, samplePhoto: e.target.checked }))}
+          onChange={(e) => setForm((f) => ({ ...f, samplePhoto: e.target.checked }))}
         />
-        <label htmlFor="q-sample" style={{ margin: 0 }}>I have a sample photo to share (optional)</label>
+        <label htmlFor="q-sample" style={{ margin: 0 }}>
+          I have a sample photo to share (optional)
+        </label>
       </div>
 
+      {status === "error" && <div className="form-error">{error}</div>}
+
       <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-        <button type="submit" className="button whatsapp">
-          Send Inquiry
+        <button type="submit" className="button whatsapp" disabled={status === "submitting"}>
+          {status === "submitting" ? "Sending…" : "Send Inquiry"}
         </button>
       </div>
       <p style={{ fontSize: "0.82rem", marginTop: 12 }}>

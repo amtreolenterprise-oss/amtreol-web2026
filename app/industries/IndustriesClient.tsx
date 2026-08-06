@@ -4,11 +4,13 @@ import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Reveal } from "@/components/Reveal";
+import { useHydrated } from "@/lib/motion/hooks";
 import { INDUSTRIES } from "@/lib/site";
 
 export function IndustriesClient() {
   const [active, setActive] = useState(0);
   const industry = INDUSTRIES[active];
+  const hydrated = useHydrated();
 
   return (
     <main>
@@ -39,7 +41,7 @@ export function IndustriesClient() {
       </section>
 
       {/* Industry Selector */}
-      <section className="section industry-selector-section">
+      <section className="section industry-selector-section" id="industry-selector">
         <Reveal>
           <div className="section-header-center">
             <div className="eyebrow">Select Your Industry</div>
@@ -74,7 +76,7 @@ export function IndustriesClient() {
               <motion.div
                 key={industry.name}
                 className="industry-detail"
-                initial={{ opacity: 0, y: 24 }}
+                initial={hydrated ? { opacity: 0, y: 24 } : false}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}

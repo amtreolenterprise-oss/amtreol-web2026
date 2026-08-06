@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
-import { Reveal } from "@/components/Reveal";
+import { MotionReveal, MotionRevealGroup } from "@/lib/motion/MotionReveal";
+import { DURATIONS, EASINGS, STAGGERS } from "@/lib/motion/tokens";
+import { useHydrated } from "@/lib/motion/hooks";
 import { WhatsAppQuick } from "@/components/QuoteForm";
 import { PRODUCTS } from "@/lib/site";
 
@@ -16,12 +18,22 @@ const ProductScene = dynamic(
 export function ProductsClient() {
   const [active, setActive] = useState(0);
   const product = PRODUCTS[active];
+  const hydrated = useHydrated();
+
+  // Deep-link support: `/products#liner-bags` selects that product so the
+  // hash navigation from the homepage product stage lands on the right line.
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    if (!hash) return;
+    const idx = PRODUCTS.findIndex((p) => p.id === hash);
+    if (idx >= 0) setActive(idx);
+  }, []);
 
   return (
     <main>
       {/* Hero */}
       <section className="section" style={{ paddingTop: 150, paddingBottom: 40 }}>
-        <Reveal>
+        <MotionReveal>
           <div className="eyebrow">OUR PRODUCT SYSTEM</div>
           <h1 style={{ fontSize: "clamp(2.4rem, 6vw, 4.6rem)" }}>
             Industrial Packaging Products
@@ -36,17 +48,18 @@ export function ProductsClient() {
             <Link className="button primary" href="#product-selector">Explore Product Range</Link>
             <Link className="button" href="/about-contact#quote">Discuss a Custom Requirement</Link>
           </div>
-        </Reveal>
+        </MotionReveal>
       </section>
 
       {/* Product Selector Section */}
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section" id="product-selector" style={{ paddingTop: 0 }}>
         <div className="product-selector-layout">
           {/* Left: Product List */}
-          <div className="product-list">
+          <MotionRevealGroup className="product-list" stagger={STAGGERS.tight} variant="fade-up" duration={DURATIONS.slow}>
             {PRODUCTS.map((p, i) => (
               <button
                 key={p.id}
+                id={p.id}
                 className={`product-list-item${i === active ? " active" : ""}`}
                 onClick={() => setActive(i)}
               >
@@ -58,17 +71,17 @@ export function ProductsClient() {
                 <i className="product-list-beam" />
               </button>
             ))}
-          </div>
+          </MotionRevealGroup>
 
           {/* Right: 3D Scene + Details */}
           <div className="product-detail-panel">
             <AnimatePresence mode="wait">
               <motion.div
                 key={product.id}
-                initial={{ opacity: 0, y: 24 }}
+                initial={hydrated ? { opacity: 0, y: 24 } : false}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: DURATIONS.normal, ease: EASINGS.standard }}
               >
                 {/* 3D Canvas */}
                 <div className="product-canvas-panel">
@@ -134,7 +147,7 @@ export function ProductsClient() {
 
       {/* Final CTA */}
       <section className="section" style={{ textAlign: "center", background: "var(--bg-2)" }}>
-        <Reveal>
+        <MotionReveal>
           <div style={{ maxWidth: 720, margin: "0 auto" }}>
             <div className="eyebrow" style={{ justifyContent: "center" }}>Next Step</div>
             <h2>Tell us your material. We&apos;ll suggest the perfect solution.</h2>
@@ -146,7 +159,7 @@ export function ProductsClient() {
               Start Your Custom Solution
             </Link>
           </div>
-        </Reveal>
+        </MotionReveal>
       </section>
     </main>
   );

@@ -2,10 +2,11 @@
 
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Environment } from "@react-three/drei";
 import * as THREE from "three";
 import { SceneCanvas } from "./SceneCanvas";
 import { PRODUCT_ANIMS, type ProductSceneKey } from "./ProductScenes";
+import { LocalEnvironment } from "./LocalEnvironment";
+import { useSceneFrameloop } from "./render-mode";
 
 const KEYS = Object.keys(PRODUCT_ANIMS) as ProductSceneKey[];
 
@@ -53,11 +54,16 @@ function MorphRig({ active }: { active: ProductSceneKey }) {
 }
 
 export function ProductSelectorScene({ active }: { active: ProductSceneKey }) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const frameloop = useSceneFrameloop();
+
   return (
-    <SceneCanvas camera={[0, 0.5, 6.8]} fov={44}>
-      <MorphRig active={active} />
-      <Environment preset="city" />
-      <fog attach="fog" args={["#e9eef1", 8, 17]} />
-    </SceneCanvas>
+    <div ref={wrapRef} style={{ position: "absolute", inset: 0 }}>
+      <SceneCanvas camera={[0, 0.5, 6.8]} fov={44} frameloop={frameloop}>
+        <MorphRig active={active} />
+        <LocalEnvironment />
+        <fog attach="fog" args={["#e9eef1", 8, 17]} />
+      </SceneCanvas>
+    </div>
   );
 }

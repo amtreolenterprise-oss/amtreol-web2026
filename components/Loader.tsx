@@ -3,7 +3,6 @@
 import { useEffect, useState, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment } from "@react-three/drei";
 import * as THREE from "three";
 
 /** Particle system: granules float and form into logo shape */
@@ -127,42 +126,91 @@ function LoaderCanvas() {
     <Canvas
       camera={{ position: [0, 0, 3.5], fov: 75 }}
       gl={{ alpha: true, antialias: true }}
+      dpr={[1, 1.5]}
       style={{ width: "100%", height: "100%" }}
     >
+      {/* Self-contained: no external HDR/environment assets — the loader
+          must never wait on (or suspend for) a network texture. */}
       <ParticleSystem />
-      <Environment preset="sunset" />
       <fog attach="fog" args={["#f5f7f8", 2, 8]} />
     </Canvas>
   );
 }
 
-/** Premium cinematic loader — 1.8-2.8s duration with particle-to-logo animation */
+/** Premium cinematic loader. First visit: 3D particle-to-logo formation.
+    Same-session returns skip it entirely. Under reduced motion or on mobile
+    it is a short, static brand reveal — no WebGL, no cinematic motion. */
 export function Loader() {
   const [show, setShow] = useState(false);
+  const [showCanvas, setShowCanvas] = useState(false);
+  const [reduced, setReduced] = useState(false);
   const [phase, setPhase] = useState<"particles" | "reveal" | "exit">("particles");
 
   useEffect(() => {
-    if (sessionStorage.getItem("amtreol-intro-done")) return;
-    setShow(true);
+    const markReady = () => {
+      document.body.classList.remove("loader-visible");
+      document.body.classList.add("hero-ready");
+    };
 
-    // Phase 1: Particle formation (0.8s)
+    const storage = {
+      get: () => {
+        try {
+          return window.sessionStorage.getItem("amtreol-intro-done");
+        } catch {
+          return null;
+        }
+      },
+      set: () => {
+        try {
+          window.sessionStorage.setItem("amtreol-intro-done", "1");
+        } catch {
+          /* storage unavailable — the failsafe still dismisses the loader */
+        }
+      }
+    };
+
+    // Same-session return: loader is skipped, so the header/hero are revealed
+    // immediately without replaying the intro film.
+    if (storage.get()) {
+      markReady();
+      return;
+    }
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mobile = window.matchMedia("(max-width: 767px)").matches;
+
+    setReduced(reduced);
+    setShow(true);
+    document.body.classList.add("loader-visible");
+    // No WebGL on mobile or reduced motion — static brand reveal only.
+    setShowCanvas(!reduced && !mobile);
+
+    const timings = reduced
+      ? { reveal: 150, exit: 480, fade: 250, failsafe: 900 }
+      : mobile
+        ? { reveal: 600, exit: 1300, fade: 400, failsafe: 1600 }
+        : { reveal: 800, exit: 2400, fade: 600, failsafe: 2800 };
+
+    // Phase 1: Particle formation (or short static hold)
     const phase1Timer = setTimeout(() => {
       setPhase("reveal");
-    }, 800);
+    }, timings.reveal);
 
-    // Phase 2: Text reveal and glow (1.0s)
-    // Phase 3: Exit transition (0.6s)
+    // Phase 2: Text reveal and glow
+    // Phase 3: Exit transition
     const exitTimer = setTimeout(() => {
       setPhase("exit");
-      sessionStorage.setItem("amtreol-intro-done", "1");
-      setTimeout(() => setShow(false), 600);
-    }, 2400); // Total: 800 + 1000 + 600 = 2.4s
+      storage.set();
+      markReady();
+      setShow(false);
+    }, timings.exit);
 
     // Failsafe: always dismiss
     const failsafe = setTimeout(() => {
-      sessionStorage.setItem("amtreol-intro-done", "1");
+      storage.set();
+      markReady();
       setShow(false);
-    }, 2800);
+    }, timings.failsafe);
 
     return () => {
       clearTimeout(phase1Timer);
@@ -177,20 +225,22 @@ export function Loader() {
         <motion.div
           className="loader"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.02, filter: "blur(6px)" }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          exit={{ opacity: 0, scale: reduced ? 1 : 1.02, filter: reduced ? "none" : "blur(6px)" }}
+          transition={{ duration: reduced ? 0.18 : 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
-          {/* 3D particle canvas */}
-          <div className="loader-canvas">
-            <LoaderCanvas />
-          </div>
+          {/* 3D particle canvas (desktop first visit only) */}
+          {showCanvas && (
+            <div className="loader-canvas">
+              <LoaderCanvas />
+            </div>
+          )}
 
           {/* Text reveal: appears during phase 1, stays through phase 2 */}
           <motion.div
             className="loader-text"
-            initial={{ opacity: 0, y: 12 }}
-            animate={phase === "exit" ? { opacity: 0, y: -20 } : { opacity: 1, y: 0 }}
-            transition={{ duration: phase === "exit" ? 0.5 : 0.7, delay: 0.6 }}
+            initial={{ opacity: 0, y: reduced ? 0 : 12 }}
+            animate={phase === "exit" ? { opacity: 0, y: reduced ? 0 : -20 } : { opacity: 1, y: 0 }}
+            transition={{ duration: phase === "exit" ? (reduced ? 0.15 : 0.5) : (reduced ? 0.1 : 0.7), delay: reduced ? 0 : 0.6 }}
           >
             <div className="loader-brand">AMTREOL<span className="dot">.</span></div>
             <div className="loader-tagline">
@@ -206,7 +256,7 @@ export function Loader() {
             className="loader-glow"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={phase === "reveal" ? { opacity: 0.6, scale: 1 } : { opacity: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: reduced ? 0 : 0.8 }}
           />
 
           {/* Silver reflection pass */}
@@ -214,7 +264,7 @@ export function Loader() {
             className="loader-reflection"
             initial={{ x: "-100%", opacity: 0 }}
             animate={phase === "reveal" ? { x: "100%", opacity: 0.4 } : { x: "100%", opacity: 0 }}
-            transition={{ duration: 1.2, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] }}
           />
         </motion.div>
       )}

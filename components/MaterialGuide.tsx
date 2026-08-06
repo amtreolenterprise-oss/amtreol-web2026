@@ -3,7 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Reveal } from "./Reveal";
+import { SectionIntro } from "@/lib/motion/choreography";
+import { MotionReveal, MotionRevealGroup } from "@/lib/motion/MotionReveal";
+import { DURATIONS, EASINGS, STAGGERS } from "@/lib/motion/tokens";
+import { useHydrated } from "@/lib/motion/hooks";
 
 const MATERIAL_TYPES = [
   {
@@ -67,33 +70,62 @@ const MATERIAL_TYPES = [
 export function MaterialGuide() {
   const [active, setActive] = useState(0);
   const current = MATERIAL_TYPES[active];
+  const hydrated = useHydrated();
 
   return (
     <section className="section">
-      <Reveal>
-        <div className="section-header-center">
-          <div className="eyebrow">Application Guidance System</div>
-          <h2>Engineered Protection for Your Application</h2>
-          <p style={{ maxWidth: 640, margin: "16px auto 0" }}>
-            Select your material type to discover the optimal packaging solution — engineered for your specific protection requirements, environmental conditions, and industry standards.
-          </p>
-        </div>
-      </Reveal>
+      <SectionIntro
+        eyebrow="Application Guidance System"
+        title="Engineered Protection for Your Application"
+        copy="Select your material type to discover the optimal packaging solution — engineered for your specific protection requirements, environmental conditions, and industry standards."
+        maxWidth={640}
+      />
 
       <div className="guide-grid">
-        {/* Premium material type selector */}
-        <div className="guide-options">
-          {MATERIAL_TYPES.map((material, i) => (
-            <button
-              key={material.id}
-              className={`guide-option${i === active ? " active" : ""}`}
-              onClick={() => setActive(i)}
+        {/* Precision measurement rail — decorative engineering rule that
+            signals calibrated selection. Purely visual, aria-hidden. */}
+        <div className="guide-column">
+          <MotionReveal
+            variant="mask"
+            duration={DURATIONS.slow}
+            className="guide-measure"
+          >
+            <svg
+              className="guide-measure-svg"
+              viewBox="0 0 320 30"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              focusable="false"
             >
-              <span className="guide-icon">{material.icon}</span>
-              <span className="guide-label">{material.label}</span>
-              <span className="guide-beam" />
-            </button>
-          ))}
+              <line x1="4" y1="22" x2="316" y2="22" stroke="currentColor" strokeWidth="1" strokeOpacity="0.35" />
+              <line x1="4" y1="18" x2="4" y2="26" stroke="currentColor" strokeWidth="1" />
+              <line x1="316" y1="18" x2="316" y2="26" stroke="currentColor" strokeWidth="1" />
+              <line x1="60" y1="19" x2="60" y2="25" stroke="currentColor" strokeWidth="1" />
+              <line x1="116" y1="19" x2="116" y2="25" stroke="currentColor" strokeWidth="1" />
+              <line x1="172" y1="19" x2="172" y2="25" stroke="currentColor" strokeWidth="1" />
+              <line x1="228" y1="19" x2="228" y2="25" stroke="currentColor" strokeWidth="1" />
+              <line x1="284" y1="19" x2="284" y2="25" stroke="currentColor" strokeWidth="1" />
+              <text x="160" y="10" textAnchor="middle" fill="currentColor" fontSize="9" letterSpacing="2">
+                SPECIFICATION RULE · µm
+              </text>
+            </svg>
+          </MotionReveal>
+
+          {/* Premium material type selector */}
+          <MotionRevealGroup className="guide-options" stagger={STAGGERS.tight} variant="fade-right" duration={DURATIONS.slow}>
+            {MATERIAL_TYPES.map((material, i) => (
+              <button
+                key={material.id}
+                className={`guide-option${i === active ? " active" : ""}`}
+                onClick={() => setActive(i)}
+              >
+                <span className="guide-icon">{material.icon}</span>
+                <span className="guide-label">{material.label}</span>
+                <span className="guide-beam" />
+              </button>
+            ))}
+          </MotionRevealGroup>
         </div>
 
         {/* Premium answer panel with application context */}
@@ -101,10 +133,10 @@ export function MaterialGuide() {
           <motion.div
             key={current.id}
             className="guide-answer"
-            initial={{ opacity: 0, y: 12 }}
+            initial={hydrated ? { opacity: 0, y: 12 } : false}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: DURATIONS.normal, ease: EASINGS.standard }}
           >
             <div className="guide-answer-question">
               {current.question}
@@ -125,6 +157,12 @@ export function MaterialGuide() {
               <Link className="button" href={current.href}>
                 Explore {current.recommended} →
               </Link>
+            </div>
+
+            <div className="guide-note" style={{ marginTop: 20, maxWidth: 480 }}>
+              Size, micron, color and product form can be discussed around your material,
+              handling and dispatch requirements. Custom production support from 50 kg per
+              size, subject to product type and technical feasibility.
             </div>
           </motion.div>
         </AnimatePresence>

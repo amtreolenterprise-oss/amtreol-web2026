@@ -3,16 +3,170 @@
    site (nav, footer, WhatsApp buttons, quote form) updates.
    ------------------------------------------------------------------ */
 
+/* ══════════════════════════════════════════════════════════════════
+   ⚠️  BUSINESS DETAILS — sab real info YAHI daalo (ek jagah, sab jagah).
+   Placeholder values replace karne hain:
+   - whatsapp: country code ke saath bina '+' (e.g. "919876543210")
+   - phoneDisplay: dikhane layak phone number
+   - address / addressLines: poora business address
+   - hours: working hours
+   ══════════════════════════════════════════════════════════════════ */
+
 export const CONTACT = {
-  whatsapp: "919999999999",
+  whatsapp: "919999999999", // ← PLACEHOLDER: real WhatsApp number yahan daalo
+  whatsappDisplay: "+91 99999 99999", // ← PLACEHOLDER
   email: "amtreolenterprise@gmail.com",
-  phoneDisplay: "+91 99999 99999",
-  location: "Gujarat, India"
+  phone: "+919999999999", // ← PLACEHOLDER: tel: ke liye
+  phoneDisplay: "+91 99999 99999", // ← PLACEHOLDER
+  location: "Gujarat, India",
+  address: "Gujarat, India", // ← PLACEHOLDER: poora address
+  addressLines: ["Amtreol Enterprise", "Gujarat, India"], // ← PLACEHOLDER
+  hours: "Mon – Sat: 9:00 AM – 7:00 PM",
+  responseTime: "Usually responds within 24 hours"
 };
 
 export function whatsappLink(message: string) {
   return `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(message)}`;
 }
+
+export function telLink() {
+  return `tel:${CONTACT.phone.replace(/[^+\d]/g, "")}`;
+}
+
+export function mailLink(subject: string, body: string) {
+  return `mailto:${CONTACT.email}?subject=${encodeURIComponent(
+    subject
+  )}&body=${encodeURIComponent(body)}`;
+}
+
+/* ========================= COMPANY ========================= */
+
+export const COMPANY = {
+  name: "Amtreol Enterprise",
+  legalName: "Amtreol Enterprise",
+  tagline: "Beyond Bags. Engineered Industrial Protection.",
+  description:
+    "Gujarat, India based manufacturer of custom industrial packaging films — liner bags, gusset liner bags, stretch film, shrink film, liner tube and custom industrial films. ISO 9001:2015 certified, application-focused, custom production from 50 kg per size.",
+  founded: "2020", // ← confirm karo (approx year)
+  type: "Manufacturer",
+  country: "India",
+  region: "Gujarat",
+  iso: {
+    standard: "ISO 9001:2015",
+    scope: "Quality Management System — Design & Manufacture of Flexible Packaging Films",
+    certificateNumber: "CONFIRM-CERTIFICATE-NO", // ← PLACEHOLDER
+    note: "Certificate available on request for verification."
+  }
+};
+
+/* ========================= CERTIFICATIONS / COMPLIANCE ========================= */
+
+export const CERTIFICATIONS = [
+  {
+    id: "iso-9001-2015",
+    title: "ISO 9001:2015",
+    type: "Quality Management System",
+    description:
+      "Certified quality management system covering design and manufacture of flexible packaging films — controlled processes, verified output, documented traceability."
+  },
+  {
+    id: "coa",
+    title: "Certificate of Analysis (COA)",
+    type: "Dispatch-wise",
+    description:
+      "Original Certificate of Analysis provided with every dispatch — micron verification, quality test results and batch traceability."
+  },
+  {
+    id: "custom-compliance",
+    title: "Material Compliance Support",
+    type: "Industry Documentation",
+    description:
+      "Industry Capability and Material Assurance documentation available on request for qualified inquiries, supporting your quality assurance requirements."
+  }
+];
+
+/* ========================= SEO KEYWORDS ========================= */
+
+export const KEYWORDS = [
+  "liner bag manufacturer India",
+  "gusset liner bag manufacturer Gujarat",
+  "stretch film manufacturer India",
+  "shrink film manufacturer Gujarat",
+  "industrial packaging film manufacturer",
+  "poly liner bag manufacturers India",
+  "drum liner bags supplier",
+  "FIBC liner bags manufacturer",
+  "custom packaging films India",
+  "ISO 9001 2015 certified packaging company",
+  "plastic film manufacturing Gujarat",
+  "industrial packaging supplier India",
+  "liner tube manufacturer",
+  "50 kg custom liner bags"
+];
+
+/* ========================= FAQS ========================= */
+
+export type Faq = { question: string; answer: string };
+
+export const FAQS: Faq[] = [
+  {
+    question: "What is the minimum order quantity at Amtreol Enterprise?",
+    answer:
+      "Our minimum custom production is 50 kg per size. This allows small and growing businesses to get custom-sized liner bags, gusset liners and films without being forced into large batch quantities."
+  },
+  {
+    question: "Can you manufacture liner bags and films in custom sizes and micron?",
+    answer:
+      "Yes. Size, micron, color, sealing style and packing style are all customizable. Share your drum, box, carton or container dimensions and we will cut-to-fit your requirement."
+  },
+  {
+    question: "Do you provide a Certificate of Analysis (COA)?",
+    answer:
+      "Yes. An original Certificate of Analysis is provided dispatch-wise with every order. It includes micron verification, quality test results and batch traceability."
+  },
+  {
+    question: "Which industries do you supply packaging solutions to?",
+    answer:
+      "We serve chemical, pharma raw material, food ingredients, agriculture, textile & dye, warehouse & logistics, water bottle & beverage, FMCG, export packaging and engineering / industrial goods industries."
+  },
+  {
+    question: "What products does Amtreol Enterprise manufacture?",
+    answer:
+      "We manufacture liner bags, gusset liner bags, stretch film, shrink film, liner tube and custom industrial films — all built around your material, process and industry requirements."
+  },
+  {
+    question: "Can I send a sample photo of my current packaging?",
+    answer:
+      "Yes. Sample photos are accepted — send a photo of your current packaging after submitting an inquiry and we will use it to understand your exact requirement and recommend the right solution."
+  },
+  {
+    question: "How can I request a quote?",
+    answer:
+      "Use the inquiry form on the website, WhatsApp us directly, or email us. Share your material type, size, micron and quantity and our team will respond with the right packaging solution and a clear quote."
+  }
+];
+
+/* ========================= STATS (verifiable — no over-claiming) ========================= */
+
+export const STATS = [
+  { value: "6", label: "Product lines" },
+  { value: "10+", label: "Industries served" },
+  { value: "50 kg", label: "Custom minimum per size" },
+  { value: "100%", label: "Dispatch-wise COA" },
+  { value: "ISO 9001:2015", label: "Certified QMS" }
+];
+
+/* ========================= TESTIMONIALS (placeholder) =========================
+   Real client reviews yahan daalo. Jab tak array khali hai, section
+   website pe NAHI dikhega — isliye koi over-claim nahi hota. */
+
+export type Testimonial = {
+  name: string;
+  company: string;
+  quote: string;
+};
+
+export const TESTIMONIALS: Testimonial[] = [];
 
 /* ========================= PRODUCTS ========================= */
 
