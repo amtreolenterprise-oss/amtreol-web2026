@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   poweredByHeader: false,
   outputFileTracingRoot: process.cwd(),
+  allowedDevOrigins: [".monkeycode-ai.live"],
   async headers() {
     return [
       {
